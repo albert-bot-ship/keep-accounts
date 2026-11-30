@@ -7216,6 +7216,59 @@
       "layerId": "mtmc464rie9ta",
       "transferPairId": "mx01kk4k27eh0",
       "transferPairTxnId": "mx01kk4kx2wf4"
+    },
+    {
+      "id": "mx2tyitdj6yaj",
+      "date": "2026-11-29",
+      "amount": 21000,
+      "desc": "爸爸轉卡費",
+      "category": "",
+      "sourceId": "mov4rvq0uv0ah",
+      "sourceType": "account",
+      "notes": "",
+      "isRedemption": false,
+      "layerId": null,
+      "layerAmounts": [
+        {
+          "layerId": "mowt7wruf1yp4",
+          "amount": 20000
+        },
+        {
+          "layerId": "mq098n0nat4md",
+          "amount": 1000
+        }
+      ],
+      "tags": [],
+      "fee": 0,
+      "feeOffset": false,
+      "feeOffsetAmt": 0,
+      "isSavingsAllocation": false,
+      "isTransferOut": false,
+      "isTransferIn": true,
+      "countInStats": true,
+      "isSubsidy": false,
+      "isFixed": false
+    },
+    {
+      "id": "mx2tz92ldmxnu",
+      "date": "2026-11-29",
+      "amount": -33500,
+      "desc": "轉老婆繳卡費",
+      "category": "",
+      "sourceId": "mov4rvq0uv0ah",
+      "sourceType": "account",
+      "notes": "",
+      "isRedemption": false,
+      "layerId": "mowt7wruf1yp4",
+      "tags": [],
+      "fee": 0,
+      "feeOffset": false,
+      "feeOffsetAmt": 0,
+      "isSavingsAllocation": false,
+      "isTransferOut": true,
+      "isTransferIn": false,
+      "countInStats": false,
+      "isFixed": false
     }
   ],
   "fixedExpenses": [],
