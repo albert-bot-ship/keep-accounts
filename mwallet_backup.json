@@ -7399,6 +7399,26 @@
       "layerId": "mowtfdp3hzho9",
       "transferPairId": "mx4e5st2uaonu",
       "transferPairTxnId": "mx4e5st2qcn47"
+    },
+    {
+      "id": "mx4fx6v5nnalx",
+      "date": "2026-11-29",
+      "amount": -599,
+      "desc": "Vios",
+      "category": "mov787fj4o49i",
+      "sourceId": "mwd08rcboujeq",
+      "sourceType": "card",
+      "notes": "",
+      "isRedemption": false,
+      "layerId": "mwd0afjqliwo5",
+      "tags": [],
+      "fee": 0,
+      "feeOffset": false,
+      "feeOffsetAmt": 0,
+      "isSavingsAllocation": false,
+      "isTransferOut": false,
+      "isTransferIn": false,
+      "isFixed": false
     }
   ],
   "fixedExpenses": [],
