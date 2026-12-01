@@ -7269,6 +7269,39 @@
       "isTransferIn": false,
       "countInStats": false,
       "isFixed": false
+    },
+    {
+      "id": "mx4amg2h6simu",
+      "date": "2026-12-01",
+      "amount": -165,
+      "desc": "Apple（訂閱）",
+      "category": "mov4018zsf3sq",
+      "sourceId": "mov4et7fpt7kr",
+      "sourceType": "card",
+      "notes": "",
+      "isFixed": false,
+      "fee": 0,
+      "layerId": "mowvgma9od1k8"
+    },
+    {
+      "id": "mx4ap4r16r24m",
+      "date": "2026-12-01",
+      "amount": 1033,
+      "desc": "",
+      "category": "movlnwb2fjdqd",
+      "sourceId": "mov4et7fpt7kr",
+      "sourceType": "card",
+      "notes": "",
+      "isRedemption": true,
+      "layerId": "mwsnkq9czsf8w",
+      "tags": [],
+      "fee": 0,
+      "feeOffset": false,
+      "feeOffsetAmt": 0,
+      "isSavingsAllocation": false,
+      "isTransferOut": false,
+      "isTransferIn": false,
+      "isFixed": false
     }
   ],
   "fixedExpenses": [],
@@ -7325,6 +7358,9 @@
     ],
     "sub_mpnngiv8dmk9t_2026-11-24": [
       "mpnngiv8dmk9t"
+    ],
+    "sub_mpnnfir9wzefb_2026-12-01": [
+      "mpnnfir9wzefb"
     ]
   },
   "categories": [
@@ -7684,7 +7720,7 @@
       "amount": 165,
       "fee": 0,
       "cycle": "month",
-      "nextDate": "2026-12-01",
+      "nextDate": "2027-01-01",
       "color": "#00BCD4",
       "icon": "🎵",
       "srcId": "card_mov4et7fpt7kr",
