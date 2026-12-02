@@ -307,6 +307,13 @@
           "amount": 0,
           "color": "#d10000",
           "goal": null
+        },
+        {
+          "id": "mx5gyz7ojqcr3",
+          "label": "沖繩基金",
+          "amount": 0,
+          "color": "#00a6c7",
+          "goal": 30000
         }
       ],
       "last4": "",
@@ -7989,9 +7996,12 @@
       "name": "去沖繩玩",
       "target": 30000,
       "saved": 0,
-      "savedMode": "manual",
-      "linkedLayers": [],
-      "deadline": "2027-04-30"
+      "savedMode": "link",
+      "linkedLayers": [
+        "mov4r1sf9uw5u|mx5gyz7ojqcr3"
+      ],
+      "deadline": "2027-04-30",
+      "monthlyNeed": 0
     }
   ],
   "nonCashAssets": [
