@@ -7502,6 +7502,27 @@
       "layerId": "mx5gyz7ojqcr3",
       "transferPairId": "mx5l3gsp69hym",
       "transferPairTxnId": "mx5l3gspm5432"
+    },
+    {
+      "id": "mx6yzwmwpvqjv",
+      "date": "2026-12-03",
+      "amount": -200,
+      "desc": "",
+      "category": "",
+      "sourceId": "mov4r1sf9uw5u",
+      "sourceType": "account",
+      "notes": "",
+      "isRedemption": false,
+      "layerId": "mowt3b5ret5t3",
+      "tags": [],
+      "fee": 0,
+      "feeOffset": false,
+      "feeOffsetAmt": 0,
+      "isSavingsAllocation": false,
+      "isTransferOut": true,
+      "isTransferIn": false,
+      "countInStats": false,
+      "isFixed": false
     }
   ],
   "fixedExpenses": [],
