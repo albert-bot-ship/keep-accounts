@@ -87,6 +87,14 @@
           "color": "#ff9efd",
           "monthlyAmt": null,
           "reimbursable": false
+        },
+        {
+          "id": "mx8c2erpg999b",
+          "label": "沖繩旅遊",
+          "amount": 0,
+          "color": "#9929bd",
+          "monthlyAmt": null,
+          "reimbursable": false
         }
       ]
     },
@@ -6948,7 +6956,14 @@
       "notes": "",
       "isFixed": false,
       "fee": 0,
-      "layerId": "mowvgma9od1k8"
+      "layerId": "mowvgma9od1k8",
+      "isRedemption": false,
+      "tags": [],
+      "feeOffset": false,
+      "feeOffsetAmt": 20,
+      "isSavingsAllocation": false,
+      "isTransferOut": false,
+      "isTransferIn": false
     },
     {
       "id": "mwvgpcqqqazha",
@@ -7288,7 +7303,14 @@
       "notes": "",
       "isFixed": false,
       "fee": 0,
-      "layerId": "mowvgma9od1k8"
+      "layerId": "mowvgma9od1k8",
+      "isRedemption": false,
+      "tags": [],
+      "feeOffset": false,
+      "feeOffsetAmt": 45,
+      "isSavingsAllocation": false,
+      "isTransferOut": false,
+      "isTransferIn": false
     },
     {
       "id": "mx4ap4r16r24m",
@@ -7522,6 +7544,26 @@
       "isTransferOut": true,
       "isTransferIn": false,
       "countInStats": false,
+      "isFixed": false
+    },
+    {
+      "id": "mx8c3jsuyvuvq",
+      "date": "2026-12-04",
+      "amount": -17020,
+      "desc": "星宇航空",
+      "category": "mov4018zi207l",
+      "sourceId": "mwd08rcboujeq",
+      "sourceType": "card",
+      "notes": "",
+      "isRedemption": false,
+      "layerId": "mx8c2erpg999b",
+      "tags": [],
+      "fee": 0,
+      "feeOffset": false,
+      "feeOffsetAmt": 0,
+      "isSavingsAllocation": false,
+      "isTransferOut": false,
+      "isTransferIn": false,
       "isFixed": false
     }
   ],
