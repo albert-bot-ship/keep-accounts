@@ -7813,6 +7813,26 @@
       "layerId": "mx5gyz7ojqcr3",
       "transferPairId": "mx8lq1p1ft3ld",
       "transferPairTxnId": "mx8lq1p19wozl"
+    },
+    {
+      "id": "mx8s759xeic6m",
+      "date": "2026-11-18",
+      "amount": -30,
+      "desc": "",
+      "category": "mov4018zi207l",
+      "sourceId": "mov4j2lhbf7rv",
+      "sourceType": "card",
+      "notes": "",
+      "isRedemption": false,
+      "layerId": "mpdhz2emh2a28",
+      "tags": [],
+      "fee": 0,
+      "feeOffset": false,
+      "feeOffsetAmt": 0,
+      "isSavingsAllocation": false,
+      "isTransferOut": false,
+      "isTransferIn": false,
+      "isFixed": false
     }
   ],
   "fixedExpenses": [],
