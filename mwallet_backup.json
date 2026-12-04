@@ -7642,6 +7642,72 @@
       "countInStats": false,
       "isSubsidy": false,
       "isFixed": false
+    },
+    {
+      "id": "mx8lbnc1wdayb",
+      "date": "2026-12-04",
+      "amount": -16000,
+      "desc": "轉帳 → 國泰主帳戶",
+      "category": "mw2zthqzvspfu",
+      "sourceId": "mov4rvq0uv0ah",
+      "sourceType": "account",
+      "notes": "",
+      "isTransfer": true,
+      "layerId": null,
+      "layerAmounts": [
+        {
+          "layerId": "mowt8rfv4npge",
+          "amount": -15000
+        },
+        {
+          "layerId": "mq098n0nat4md",
+          "amount": -1000
+        }
+      ],
+      "transferPairId": "mx8lbnc1axxs6",
+      "transferPairTxnId": "mx8lbnc1ic5uk"
+    },
+    {
+      "id": "mx8lbnc1ic5uk",
+      "date": "2026-12-04",
+      "amount": 16000,
+      "desc": "轉入 ← 國泰主帳戶",
+      "category": "mw2zthqzvspfu",
+      "sourceId": "mov4rvq0uv0ah",
+      "sourceType": "account",
+      "notes": "",
+      "isTransfer": true,
+      "layerId": "mowt7wruf1yp4",
+      "transferPairId": "mx8lbnc1axxs6",
+      "transferPairTxnId": "mx8lbnc1wdayb"
+    },
+    {
+      "id": "mx8ldrxca79q2",
+      "date": "2026-12-04",
+      "amount": -5000,
+      "desc": "轉帳 → 國泰主帳戶",
+      "category": "mw2zthqzvspfu",
+      "sourceId": "mov4sadxpcepw",
+      "sourceType": "account",
+      "notes": "",
+      "isTransfer": true,
+      "layerId": "mowta3z63r8ij",
+      "transferPairId": "mx8ldrxcrl6lo",
+      "transferPairTxnId": "mx8ldrxcvqwqk"
+    },
+    {
+      "id": "mx8ldrxcvqwqk",
+      "date": "2026-12-04",
+      "amount": 5000,
+      "desc": "轉入 ← 國泰子帳戶",
+      "category": "mw2zthqzvspfu",
+      "sourceId": "mov4rvq0uv0ah",
+      "sourceType": "account",
+      "notes": "",
+      "isTransfer": true,
+      "layerId": "mowt7wruf1yp4",
+      "transferPairId": "mx8ldrxcrl6lo",
+      "transferPairTxnId": "mx8ldrxca79q2"
     }
   ],
   "fixedExpenses": [],
