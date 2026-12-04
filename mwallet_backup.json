@@ -538,6 +538,13 @@
           "amount": 0,
           "color": "#0400fa",
           "goal": null
+        },
+        {
+          "id": "mx8j2vam1xq6e",
+          "label": "租金",
+          "amount": 0,
+          "color": "#0057B8",
+          "goal": null
         }
       ]
     }
@@ -7612,6 +7619,28 @@
       "isSavingsAllocation": false,
       "isTransferOut": false,
       "isTransferIn": false,
+      "isFixed": false
+    },
+    {
+      "id": "mx8j1l20n17u2",
+      "date": "2026-12-04",
+      "amount": 15000,
+      "desc": "老婆轉",
+      "category": "",
+      "sourceId": "mov4rvq0uv0ah",
+      "sourceType": "account",
+      "notes": "",
+      "isRedemption": false,
+      "layerId": "mowt8rfv4npge",
+      "tags": [],
+      "fee": 0,
+      "feeOffset": false,
+      "feeOffsetAmt": 0,
+      "isSavingsAllocation": false,
+      "isTransferOut": false,
+      "isTransferIn": true,
+      "countInStats": false,
+      "isSubsidy": false,
       "isFixed": false
     }
   ],
