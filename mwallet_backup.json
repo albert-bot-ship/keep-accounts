@@ -310,13 +310,6 @@
           "goal": null
         },
         {
-          "id": "muyysu8k282y7",
-          "label": "公司旅遊補助金",
-          "amount": 0,
-          "color": "#d10000",
-          "goal": null
-        },
-        {
           "id": "mx5gyz7ojqcr3",
           "label": "沖繩基金",
           "amount": 0,
@@ -7792,6 +7785,34 @@
       "layerId": "mpco5r3d7oglg",
       "transferPairId": "mx8llnadsg485",
       "transferPairTxnId": "mx8llnadj7bar"
+    },
+    {
+      "id": "mx8lq1p19wozl",
+      "date": "2026-12-04",
+      "amount": -16000,
+      "desc": "轉帳 → 台灣銀行",
+      "category": "mw2zthqzvspfu",
+      "sourceId": "mov4r1sf9uw5u",
+      "sourceType": "account",
+      "notes": "",
+      "isTransfer": true,
+      "layerId": "mpco5r3d7oglg",
+      "transferPairId": "mx8lq1p1ft3ld",
+      "transferPairTxnId": "mx8lq1p1chgdq"
+    },
+    {
+      "id": "mx8lq1p1chgdq",
+      "date": "2026-12-04",
+      "amount": 16000,
+      "desc": "轉入 ← 台灣銀行",
+      "category": "mw2zthqzvspfu",
+      "sourceId": "mov4r1sf9uw5u",
+      "sourceType": "account",
+      "notes": "",
+      "isTransfer": true,
+      "layerId": "mx5gyz7ojqcr3",
+      "transferPairId": "mx8lq1p1ft3ld",
+      "transferPairTxnId": "mx8lq1p19wozl"
     }
   ],
   "fixedExpenses": [],
