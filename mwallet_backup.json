@@ -7928,6 +7928,34 @@
       "layerId": "mowtbbfi5phoq",
       "transferPairId": "mxbxul1dpy4rz",
       "transferPairTxnId": "mxbxul1dpalwa"
+    },
+    {
+      "id": "mxcpeplhr75hl",
+      "date": "2026-12-24",
+      "amount": -5631,
+      "desc": "信用卡繳款 — 遠東樂+卡",
+      "category": "mw2zthqzvspfu",
+      "sourceId": "mov4un0o9i6ja",
+      "sourceType": "account",
+      "notes": "",
+      "isPayment": true,
+      "isTransfer": false,
+      "layerId": "mowtbbfi5phoq",
+      "transferPairTxnId": "mxcpeplhaumvh"
+    },
+    {
+      "id": "mxcpeplhaumvh",
+      "date": "2026-12-24",
+      "amount": 5631,
+      "desc": "繳款入帳 — 遠東樂+卡",
+      "category": "mw2zthqzvspfu",
+      "sourceId": "mov4j2lhbf7rv",
+      "sourceType": "card",
+      "notes": "",
+      "isPayment": true,
+      "isTransfer": false,
+      "transferPairTxnId": "mxcpeplhr75hl",
+      "payForPeriodEnd": "2026-12-03"
     }
   ],
   "fixedExpenses": [],
