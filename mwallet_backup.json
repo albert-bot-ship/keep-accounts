@@ -310,6 +310,13 @@
           "goal": null
         },
         {
+          "id": "mxcpqjxtzo8c9",
+          "label": "轉台新費用",
+          "amount": 0,
+          "color": "#0400fa",
+          "goal": null
+        },
+        {
           "id": "mx5gyz7ojqcr3",
           "label": "沖繩基金",
           "amount": 0,
