@@ -7313,26 +7313,6 @@
       "isTransferIn": false
     },
     {
-      "id": "mx4ap4r16r24m",
-      "date": "2026-12-01",
-      "amount": 1033,
-      "desc": "",
-      "category": "movlnwb2fjdqd",
-      "sourceId": "mov4et7fpt7kr",
-      "sourceType": "card",
-      "notes": "",
-      "isRedemption": true,
-      "layerId": "mwsnkq9czsf8w",
-      "tags": [],
-      "fee": 0,
-      "feeOffset": false,
-      "feeOffsetAmt": 0,
-      "isSavingsAllocation": false,
-      "isTransferOut": false,
-      "isTransferIn": false,
-      "isFixed": false
-    },
-    {
       "id": "mx4b2s9m80rfa",
       "date": "2026-11-23",
       "amount": -669,
