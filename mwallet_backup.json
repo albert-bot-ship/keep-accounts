@@ -14,9 +14,9 @@
         {
           "id": "mowulbb3xlf57",
           "label": "南山年繳",
-          "amount": 23605,
+          "amount": 21637,
           "color": "#54b02d",
-          "monthlyAmt": 1968,
+          "monthlyAmt": 1967,
           "reimbursable": false
         },
         {
@@ -8249,6 +8249,27 @@
       "layerId": "mwsofwm2alk97",
       "transferPairId": "mxj693b3bwzc6",
       "transferPairTxnId": "mxj693b3u2bm3"
+    },
+    {
+      "id": "mxj7cq6ew22xs",
+      "date": "2026-12-08",
+      "amount": -1968,
+      "desc": "儲蓄保單-6（分期 1/12）",
+      "category": "mp9mudorweuu2",
+      "sourceId": "mov4et7fpt7kr",
+      "sourceType": "card",
+      "notes": "",
+      "isFixed": false,
+      "tags": [],
+      "installId": "mvew17yiepycq",
+      "isRedemption": false,
+      "layerId": null,
+      "fee": 0,
+      "feeOffset": false,
+      "feeOffsetAmt": 0,
+      "isSavingsAllocation": false,
+      "isTransferOut": false,
+      "isTransferIn": false
     }
   ],
   "fixedExpenses": [],
@@ -8648,7 +8669,9 @@
       "sourceId": "mov4et7fpt7kr",
       "sourceType": "card",
       "notes": "",
-      "paidMonths": [],
+      "paidMonths": [
+        "2026-12"
+      ],
       "boundCardId": "mov4et7fpt7kr",
       "boundLayerId": "mowulbb3xlf57",
       "startYM": "2026-11"
