@@ -86,7 +86,7 @@
           "amount": 0,
           "color": "#ff9efd",
           "monthlyAmt": null,
-          "reimbursable": false
+          "reimbursable": true
         },
         {
           "id": "mx8c2erpg999b",
@@ -7337,7 +7337,9 @@
       "isSavingsAllocation": false,
       "isTransferOut": false,
       "isTransferIn": false,
-      "isFixed": false
+      "isFixed": false,
+      "reimbursed": true,
+      "reimbursedDate": "2026-12-12"
     },
     {
       "id": "mx4e4w9wan4wf",
@@ -8030,7 +8032,9 @@
       "isSavingsAllocation": false,
       "isTransferOut": false,
       "isTransferIn": false,
-      "isFixed": false
+      "isFixed": false,
+      "reimbursed": true,
+      "reimbursedDate": "2026-12-12"
     },
     {
       "id": "mxg4d9zcgbo54",
