@@ -8484,14 +8484,14 @@
       "notes": "",
       "isTransfer": true,
       "layerId": null,
+      "transferPairId": "mxn9anh8g8vj6",
+      "transferPairTxnId": "mxn9anh8jlktc",
       "layerAmounts": [
         {
           "layerId": "mq8v1xxlmsfhq",
-          "amount": -1425
+          "amount": -1429
         }
-      ],
-      "transferPairId": "mxn9anh8g8vj6",
-      "transferPairTxnId": "mxn9anh8jlktc"
+      ]
     },
     {
       "id": "mxn9anh8jlktc",
@@ -8504,6 +8504,8 @@
       "notes": "",
       "isTransfer": true,
       "layerId": null,
+      "transferPairId": "mxn9anh8g8vj6",
+      "transferPairTxnId": "mxn9anh89afvt",
       "layerAmounts": [
         {
           "layerId": "mt84rxv5bsopq",
@@ -8513,9 +8515,7 @@
           "layerId": "mxcpqjxtzo8c9",
           "amount": 760
         }
-      ],
-      "transferPairId": "mxn9anh8g8vj6",
-      "transferPairTxnId": "mxn9anh89afvt"
+      ]
     }
   ],
   "fixedExpenses": [],
