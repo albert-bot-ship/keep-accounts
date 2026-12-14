@@ -8472,6 +8472,50 @@
       "isTransferIn": false,
       "countInStats": false,
       "isFixed": false
+    },
+    {
+      "id": "mxn9anh89afvt",
+      "date": "2026-12-14",
+      "amount": -1429,
+      "desc": "轉帳 → 台灣銀行",
+      "category": "mxipzm58hqaif",
+      "sourceId": "mov4r1sf9uw5u",
+      "sourceType": "account",
+      "notes": "",
+      "isTransfer": true,
+      "layerId": null,
+      "layerAmounts": [
+        {
+          "layerId": "mq8v1xxlmsfhq",
+          "amount": -1425
+        }
+      ],
+      "transferPairId": "mxn9anh8g8vj6",
+      "transferPairTxnId": "mxn9anh8jlktc"
+    },
+    {
+      "id": "mxn9anh8jlktc",
+      "date": "2026-12-14",
+      "amount": 1429,
+      "desc": "轉入 ← 台灣銀行",
+      "category": "mxipzm58hqaif",
+      "sourceId": "mov4r1sf9uw5u",
+      "sourceType": "account",
+      "notes": "",
+      "isTransfer": true,
+      "layerId": null,
+      "layerAmounts": [
+        {
+          "layerId": "mt84rxv5bsopq",
+          "amount": 669
+        },
+        {
+          "layerId": "mxcpqjxtzo8c9",
+          "amount": 760
+        }
+      ],
+      "transferPairId": "mxn9anh8g8vj6",
+      "transferPairTxnId": "mxn9anh89afvt"
     }
   ],
   "fixedExpenses": [],
