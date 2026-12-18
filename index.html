@@ -601,8 +601,11 @@
             <input type="date" class="form-input" id="transferFilterFrom" style="width:135px" onchange="updateTransferFilterBtn();renderTransfers()">
             <span style="color:var(--tx-muted);align-self:center">—</span>
             <input type="date" class="form-input" id="transferFilterTo" style="width:135px" onchange="updateTransferFilterBtn();renderTransfers()">
-            <select class="form-select" id="transferFilterAcc" style="width:160px" onchange="updateTransferFilterBtn();renderTransfers()">
+            <select class="form-select" id="transferFilterAcc" style="width:160px" onchange="const l=document.getElementById('transferFilterLayer');if(l)l.value='';updateTransferFilterBtn();renderTransfers()">
               <option value="">全部帳戶</option>
+            </select>
+            <select class="form-select" id="transferFilterLayer" style="width:160px" disabled onchange="updateTransferFilterBtn();renderTransfers()">
+              <option value="">全部分層</option>
             </select>
             <button class="btn btn-ghost btn-sm" onclick="clearTransferFilters()">✕ 清除篩選</button>
             <button class="btn btn-primary btn-sm" onclick="applyTransferFilter()">✓ 確定</button>
@@ -6700,7 +6703,7 @@ function updateTransferFilterBtn(forceOpen) {
   const btn = document.getElementById('transferFilterToggleBtn');
   if (!btn || !panel) return;
   const isOpen = forceOpen !== undefined ? forceOpen : panel.classList.contains('open');
-  const hasFilter = ['transferFilterFrom','transferFilterTo','transferFilterAcc']
+  const hasFilter = ['transferFilterFrom','transferFilterTo','transferFilterAcc','transferFilterLayer']
     .some(id => { const el=document.getElementById(id); return el && el.value; });
   btn.textContent = isOpen ? '篩選 ▴' : (hasFilter ? '篩選 ●' : '篩選 ▾');
   btn.classList.toggle('has-filter', hasFilter && !isOpen);
@@ -6708,6 +6711,7 @@ function updateTransferFilterBtn(forceOpen) {
 function clearTransferFilters() {
   ['transferFilterFrom','transferFilterTo'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
   const accEl=document.getElementById('transferFilterAcc'); if(accEl) accEl.selectedIndex=0;
+  const layEl=document.getElementById('transferFilterLayer'); if(layEl) layEl.value='';
   updateTransferFilterBtn();
   transferCurrentPage=1;
   renderTransfers();
@@ -6775,10 +6779,27 @@ function renderTransfers() {
 
   const from = v('transferFilterFrom'), to = v('transferFilterTo'), accVal = accSel?accSel.value:'';
 
+  // 分層篩選下拉選單：選了帳戶才列出該帳戶的分層（保留原本選值）
+  const laySel = document.getElementById('transferFilterLayer');
+  let layVal = '';
+  if (laySel) {
+    const oldLay = laySel.value;
+    const layers = accVal ? (getAcc(accVal)?.layers || []) : [];
+    laySel.innerHTML = '<option value="">全部分層</option>' +
+      layers.map(l=>`<option value="${l.id}">${escHtml(l.label)}</option>`).join('');
+    laySel.disabled = !accVal || !layers.length;
+    laySel.value = layers.some(l=>l.id===oldLay) ? oldLay : '';
+    layVal = laySel.value;
+  }
+  // 某筆轉帳記錄是否用到指定帳戶的指定分層（含多分層）
+  const txnUsesLayer = (txn, accId, layerId) => !!txn && txn.sourceId===accId &&
+    (txn.layerId===layerId || (txn.layerAmounts||[]).some(la=>la.layerId===layerId));
+
   let pairs = getAllTransferPairs().filter(p => transferTab==='layer' ? isLayerTransferPair(p) : !isLayerTransferPair(p));
   if (from) pairs = pairs.filter(p=>p.date>=from);
   if (to)   pairs = pairs.filter(p=>p.date<=to);
   if (accVal) pairs = pairs.filter(p=>p.fromId===accVal || p.toId===accVal);
+  if (accVal && layVal) pairs = pairs.filter(p=>txnUsesLayer(p.outTxn, accVal, layVal) || txnUsesLayer(p.inTxn, accVal, layVal));
   pairs.sort((a,b)=>b.date.localeCompare(a.date));
 
   _lastTransferTotal = pairs.length;
