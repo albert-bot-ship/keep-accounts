@@ -13,6 +13,7 @@
       document.documentElement.classList.add('accent-' + accent);
       if (theme === 'dark')  document.documentElement.classList.add('dark');
       if (theme === 'light') document.documentElement.classList.add('light');
+      if (theme === 'hud' || theme === 'cyber' || theme === 'glass') document.documentElement.classList.add('tt-' + theme); // 科技主題開機畫面
     })();
   </script>
   <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
@@ -570,6 +571,28 @@ body.anim-none .ccov-tile.ccov-cur .ccov-node i, body.anim-none .ccov-stripe, bo
   body.hud-theme .card-bg-layer.bg-glass,body.cyber-theme .card-bg-layer.bg-glass,body.glass-theme .card-bg-layer.bg-glass{background:var(--glass-bg)}
   body.hud-theme .account-card[data-theme="default"],body.hud-theme .account-card:not([data-theme]){border:1px solid var(--glass-border) !important;border-radius:4px !important}
   body.cyber-theme .account-card[data-theme="default"],body.cyber-theme .account-card:not([data-theme]){border:1px solid var(--m-blue) !important;box-shadow:0 0 12px rgba(255,43,214,.3) !important}
+  /* ── 科技主題：開機畫面（html.tt-* 由 <head> 預載腳本依設定加上）── */
+  html.tt-hud #splashScreen{background:#01070b;background-image:linear-gradient(rgba(0,229,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,.06) 1px,transparent 1px);background-size:22px 22px}
+  html.tt-hud .splash-badge{background:transparent !important;border:1px solid #00e5ff;color:#00e5ff;border-radius:4px;box-shadow:inset 0 0 14px rgba(0,229,255,.5),0 0 22px rgba(0,229,255,.45) !important}
+  html.tt-hud .splash-logo{color:#00e5ff;text-shadow:0 0 12px rgba(0,229,255,.7)}
+  html.tt-hud .splash-stripe-wrap .splash-stripe{background:#00e5ff !important;box-shadow:0 0 8px #00e5ff}
+  html.tt-hud .splash-stripe-wrap .splash-stripe:nth-child(3){opacity:.6} html.tt-hud .splash-stripe-wrap .splash-stripe:nth-child(4){background:#ffb547 !important;box-shadow:0 0 8px #ffb547}
+  html.tt-hud .splash-sub{color:rgba(0,229,255,.75)}
+  html.tt-cyber #splashScreen{background:#07030d;background-image:radial-gradient(70% 45% at 0% 0%,rgba(255,43,214,.2),transparent 60%),radial-gradient(60% 45% at 100% 100%,rgba(0,255,240,.15),transparent 60%),repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px)}
+  html.tt-cyber .splash-badge{background:#ff2bd6 !important;color:#07030d;border-radius:2px;transform:skewX(-8deg);box-shadow:5px 5px 0 #00fff0 !important}
+  html.tt-cyber .splash-logo{color:#fff;text-shadow:3px 0 rgba(255,43,214,.9),-3px 0 rgba(0,255,240,.9)}
+  html.tt-cyber .splash-stripe-wrap .splash-stripe:nth-child(2){background:#ff2bd6 !important;box-shadow:0 0 10px #ff2bd6}
+  html.tt-cyber .splash-stripe-wrap .splash-stripe:nth-child(3){background:#00fff0 !important;box-shadow:0 0 10px #00fff0}
+  html.tt-cyber .splash-stripe-wrap .splash-stripe:nth-child(4){background:#fcee0a !important;box-shadow:0 0 10px #fcee0a}
+  html.tt-cyber .splash-sub{color:#00fff0}
+  html.tt-glass #splashScreen{background:radial-gradient(110% 60% at 15% 0%,#1b3a6b 0%,transparent 55%),radial-gradient(90% 60% at 100% 100%,#2b1d5c 0%,transparent 60%),#060a16}
+  html.tt-glass .splash-badge{background:rgba(255,255,255,.12) !important;border:1px solid rgba(255,255,255,.4);border-radius:20px;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 12px 30px rgba(0,0,0,.4) !important}
+  html.tt-glass .splash-logo{font-weight:500}
+  html.tt-glass .splash-stripe-wrap .splash-stripe{border-radius:3px}
+  html.tt-glass .splash-stripe-wrap .splash-stripe:nth-child(2){background:#9fd0ff !important}
+  html.tt-glass .splash-stripe-wrap .splash-stripe:nth-child(3){background:#b49bff !important}
+  html.tt-glass .splash-stripe-wrap .splash-stripe:nth-child(4){background:#ff9bb0 !important}
+  html.tt-glass .splash-sub{color:rgba(159,208,255,.8)}
   </style>
   <link rel="icon" type="image/png" href="icon.png?v=2"><!-- 換圖時把 v=2 加 1，Safari 才會抓新圖 -->
   <link rel="apple-touch-icon" href="icon.png?v=2"><!-- 換圖時把 v=2 加 1，iPhone 才會抓新圖 -->
@@ -2532,8 +2555,21 @@ const TECH_THEMES = {
   cyber: { icon:'⚡',  name:'賽博龐克', sub:'霓虹故障風', bar:'#07030D' },
   glass: { icon:'💠', name:'玻璃面板', sub:'未來全息感', bar:'#060A16' }
 };
+// 圖表配色：科技主題時讀取主題顏色變數；其他主題維持原本配色（不變）
+function chartTheme() {
+  const def = { text:'#8080A8', grid:'rgba(255,255,255,0.04)', border:'#1A1A2E', spend:'#C8102E', income:'#00C853',
+    spendFill:'rgba(200,16,46,0.1)', incomeFill:'rgba(0,200,83,0.1)', spendBar:'rgba(200,16,46,0.7)', incomeBar:'rgba(0,200,81,0.7)' };
+  const b = document.body;
+  if (!b || !Object.keys(TECH_THEMES).some(k => b.classList.contains(k + '-theme'))) return def;
+  const cs = getComputedStyle(b), v = n => cs.getPropertyValue(n).trim();
+  const al = (hex, a) => /^#[0-9a-f]{6}$/i.test(hex) ? hex + Math.round(a * 255).toString(16).padStart(2, '0') : hex;
+  const spend = v('--tx-red') || def.spend, income = v('--tx-green') || def.income;
+  return { text:v('--tx-secondary') || def.text, grid:v('--bdr-subtle') || def.grid, border:v('--bg-card') || def.border, spend, income,
+    spendFill:al(spend, .12), incomeFill:al(income, .12), spendBar:al(spend, .75), incomeBar:al(income, .75) };
+}
 function applyTheme(theme) {
   const body = document.getElementById('appBody');
+  const prevCls = body.className;
   const btn  = document.getElementById('themeToggle');
   body.classList.remove('light-theme','oled-theme','luxury-theme','hud-theme','cyber-theme','glass-theme');
   if (theme === 'light') {
@@ -2556,6 +2592,10 @@ function applyTheme(theme) {
   const tc = document.querySelector('meta[name="theme-color"]');
   if (tc) tc.setAttribute('content', theme === 'luxury' ? '#120D12' : theme === 'light' ? '#E0E4F0' : TECH_THEMES[theme] ? TECH_THEMES[theme].bar : '#07070F');
   luxDecor();
+  // 切換主題時，若正在看趨勢分析，重畫圖表套用新配色（主題沒變就不重畫）
+  if (body.className !== prevCls && document.getElementById('page-analytics')?.classList.contains('active') && typeof renderAnalytics === 'function') {
+    try { renderAnalytics(); } catch (e) {}
+  }
 }
 // ── 奢華主題：字體只在使用時才載入（Bodoni Moda、Noto Serif TC）──
 function luxLoadFonts() {
@@ -2958,6 +2998,13 @@ function spendAmt(t) { return Math.abs(t.amount) + (t.amount < 0 ? txnFee(t) : 0
 function isStatExcluded(t) {
   return !!(t.isTransfer || t.isPayment || t.isAdjust || ((t.isTransferOut || t.isTransferIn) && !t.countInStats));
 }
+// 出差代墊：刷在信用卡「需追蹤核銷」分層的紀錄（公司會核銷，不算個人消費）
+function isBizTxn(t) {
+  if (!t || t.sourceType !== 'card' || !t.layerId) return false;
+  return !!(getCard(t.sourceId)?.layers || []).find(l => l.id === t.layerId && l.reimbursable);
+}
+// 個人消費統計（儀表板本期消費、趨勢分析、財務行事曆）：一般排除規則＋出差代墊完全不計入
+function isPersonalStatExcluded(t) { return isStatExcluded(t) || isBizTxn(t); }
 // 他人補助（轉入且勾選他人補助）：不算收入，從「總支出」扣除；類別／分層／每日等明細不扣
 // pred：篩選條件（例如日期範圍）；list：要計算的紀錄（預設全部）
 function subsidySum(pred, list) {
@@ -3821,7 +3868,7 @@ function renderCalendar() {
     if (!t.date || t.date.slice(0,7) !== ym) return;
     const d = +t.date.slice(8,10);
     if (t.isPayment && t.sourceType === 'card' && t.amount > 0) { (pays[d] = pays[d] || []).push(t); return; }
-    if (t.amount < 0 && !isStatExcluded(t)) {
+    if (t.amount < 0 && !isPersonalStatExcluded(t)) {
       const v = spendAmt(t);
       spend[d] = (spend[d] || 0) + v;
       const k = t.sourceType + '_' + t.sourceId;
@@ -3889,7 +3936,7 @@ function renderCalendar() {
     const txs = DB.transactions.filter(t => t.date === fcalSelDay).sort((a, b) => a.amount - b.amount);
     const evs = evByDay[d] || [];
     const rows = txs.map(t => {
-      const tag = t.isPayment ? '繳卡費' : t.isSubsidy ? '他人補助' : isStatExcluded(t) ? '不計入統計' : '';
+      const tag = t.isPayment ? '繳卡費' : t.isSubsidy ? '他人補助' : isBizTxn(t) ? '出差代墊・不計入' : isStatExcluded(t) ? '不計入統計' : '';
       return `<div class="fcal-tx"><div><b>${escHtml(t.desc || '（無說明）')}</b><small>${escHtml(sourceName(t))}${tag ? '・' + tag : ''}</small></div><span class="${t.amount < 0 ? 'neg' : 'pos'}">${t.amount < 0 ? '−' : '+'}${fmt(t.amount)}</span></div>`;
     }).join('') + evs.map(e => `<div class="fcal-tx"><div><b>${escHtml(e.name)}</b><small>${escHtml(e.sub)}</small></div><span style="color:${e.color}">${e.done ? '✓ ' : ''}${fmt(e.amount)}</span></div>`).join('');
     detail = `<div class="fcal-detail"><div class="fcal-detail-h"><b>${m}/${d}（週${'日一二三四五六'[new Date(y, m-1, d).getDay()]}）</b><span>消費 ${fmt(spend[d] || 0)}</span></div>${rows || '<div class="fcal-empty">這天沒有紀錄</div>'}</div>`;
@@ -4531,7 +4578,7 @@ function renderGauge() {
 function renderHeatmap(year) {
   const wrap = document.getElementById('heatmapContent');
   if (!wrap) return;
-  const txns = DB.transactions.filter(t=>t.date.startsWith(year)&&t.amount<0&&!isStatExcluded(t));
+  const txns = DB.transactions.filter(t=>t.date.startsWith(year)&&t.amount<0&&!isPersonalStatExcluded(t));
   const dayMap = {};
   txns.forEach(t=>{ dayMap[t.date]=(dayMap[t.date]||0)+spendAmt(t); });
   const maxDay = Math.max(...Object.values(dayMap), 1);
@@ -6218,7 +6265,7 @@ function renderSankey() {
   const wrap = document.getElementById('sankeyWrap');
   if (!wrap) return;
   const curYM = nowYM();
-  const txns  = DB.transactions.filter(t=>ym(t.date)===curYM&&!isStatExcluded(t));
+  const txns  = DB.transactions.filter(t=>ym(t.date)===curYM&&!isPersonalStatExcluded(t));
   const income  = txns.filter(t=>t.amount>0);
   const expense = txns.filter(t=>t.amount<0);
   if (!income.length && !expense.length) {
@@ -6560,7 +6607,7 @@ function renderMonthCompare() {
   const mA = selA.value, mB = selB.value;
   if (!mA||!mB) return;
 
-  const getTxns = m => DB.transactions.filter(t=>t.date.startsWith(m)&&!isStatExcluded(t));
+  const getTxns = m => DB.transactions.filter(t=>t.date.startsWith(m)&&!isPersonalStatExcluded(t));
   const tA = getTxns(mA), tB = getTxns(mB);
   const expA = tA.filter(t=>t.amount<0).reduce((s,t)=>s+spendAmt(t),0) - subsidySum(t=>t.date.startsWith(mA));
   const expB = tB.filter(t=>t.amount<0).reduce((s,t)=>s+spendAmt(t),0) - subsidySum(t=>t.date.startsWith(mB));
@@ -6750,7 +6797,7 @@ function renderImpulseReport() {
   if (!wrap) return;
   const now  = new Date();
   const curYM = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
-  const txns  = DB.transactions.filter(t=>t.date.startsWith(curYM)&&t.amount<0&&!isStatExcluded(t));
+  const txns  = DB.transactions.filter(t=>t.date.startsWith(curYM)&&t.amount<0&&!isPersonalStatExcluded(t));
   const total = txns.reduce((s,t)=>s+spendAmt(t),0);
   const impulse  = txns.filter(t=>t.mark==='impulse');
   const impTotal = impulse.reduce((s,t)=>s+spendAmt(t),0);
@@ -7259,6 +7306,7 @@ function renderCCLayerSelector() {
   const ccLayers = [];
   DB.creditCards.forEach(card => {
     (card.layers || []).forEach(layer => {
+      if (layer.reimbursable) return; // 出差代墊分層不算個人生活費，不列入
       const monthly = (layer.monthlyAmt != null && layer.monthlyAmt !== '') ? layer.monthlyAmt : null;
       // actual 不在此預算，渲染時依各分層的 ccLayerPeriodMode 即時計算
       ccLayers.push({ cardId: card.id, cardName: card.name, cardColor: layer.color||card.color, layerId: layer.id, label: layer.label, monthly });
@@ -7468,8 +7516,8 @@ function setCCLayerPeriodMode(cardId, layerId, mode) {
 function renderDashboard() {
   renderCCLayerSelector();
   const rtx = rangedTxns();
-  const spend  = rtx.filter(t=>t.amount<0&&!isStatExcluded(t)).reduce((s,t)=>s+spendAmt(t),0) - subsidySum(null, rtx);
-  const income = rtx.filter(t=>t.amount>0&&!isStatExcluded(t)).reduce((s,t)=>s+t.amount,0);
+  const spend  = rtx.filter(t=>t.amount<0&&!isPersonalStatExcluded(t)).reduce((s,t)=>s+spendAmt(t),0) - subsidySum(null, rtx);
+  const income = rtx.filter(t=>t.amount>0&&!isPersonalStatExcluded(t)).reduce((s,t)=>s+t.amount,0);
   const totalDebt = DB.creditCards.filter(c=>c.includeInTotal!==false).reduce((s,c)=>{const b=cardBalance(c.id);return s+(b<0?Math.abs(b):0);},0);
   const totalBank = DB.bankAccounts.filter(a=>a.includeInTotal!==false).reduce((s,a)=>{
     return s + (accountBalanceTWD(a)||0);
@@ -7494,7 +7542,7 @@ function renderDashboard() {
   const selectedLayerDeduct = selectedCCLayers.size > 0
     ? DB.creditCards.reduce((s,card) => {
         return s + (card.layers||[]).reduce((ss,layer) => {
-          if (!selectedCCLayers.has(card.id+'_'+layer.id)) return ss;
+          if (!selectedCCLayers.has(card.id+'_'+layer.id) || layer.reimbursable) return ss;
           if (layer.monthlyAmt != null && layer.monthlyAmt !== '') return ss + (layer.monthlyAmt||0);
           const m = ccLayerPeriodMode.get(card.id+'_'+layer.id) || 'current';
           return ss + cardLayerDashboardDeduct(card.id, layer.id, m);
@@ -8512,7 +8560,7 @@ function renderAccounts() {
     const ctx = document.getElementById('accountPieChart')?.getContext('2d');
     if (ctx) charts.accountPie = new Chart(ctx, {
       type:'doughnut',
-      data:{labels:pieBals.map(x=>x.name),datasets:[{data:pieBals.map(x=>x.bal),backgroundColor:pieBals.map(x=>x.color),borderWidth:2,borderColor:'#1A1A2E'}]},
+      data:{labels:pieBals.map(x=>x.name),datasets:[{data:pieBals.map(x=>x.bal),backgroundColor:pieBals.map(x=>x.color),borderWidth:2,borderColor:chartTheme().border}]},
       options:{responsive:false,animation:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`NT$${c.raw.toLocaleString()}`}}},cutout:'65%'}
     });
   } catch(e) { console.warn('圓餅圖渲染失敗',e); }
@@ -9395,7 +9443,7 @@ function renderAnalytics() {
     });
   }
   const year=yearSel.value||String(new Date().getFullYear());
-  const ytx=DB.transactions.filter(t=>t.date.startsWith(year)&&!isStatExcluded(t));
+  const ytx=DB.transactions.filter(t=>t.date.startsWith(year)&&!isPersonalStatExcluded(t));
   const ysp=ytx.filter(t=>t.amount<0).reduce((s,t)=>s+spendAmt(t),0) - subsidySum(t=>t.date.startsWith(year));
   const yin=ytx.filter(t=>t.amount>0).reduce((s,t)=>s+t.amount,0);
   const maxCat=DB.categories.reduce((best,c)=>{
@@ -9405,14 +9453,14 @@ function renderAnalytics() {
 
   // 本期 vs 上期對比
   const { from: curFrom, to: curTo } = getSalaryCycle();
-  const curSpend = DB.transactions.filter(t=>t.date>=curFrom&&t.date<=curTo&&t.amount<0&&!isStatExcluded(t)).reduce((s,t)=>s+spendAmt(t),0) - subsidySum(t=>t.date>=curFrom&&t.date<=curTo);
-  const curInc   = DB.transactions.filter(t=>t.date>=curFrom&&t.date<=curTo&&t.amount>0&&!isStatExcluded(t)).reduce((s,t)=>s+t.amount,0);
+  const curSpend = DB.transactions.filter(t=>t.date>=curFrom&&t.date<=curTo&&t.amount<0&&!isPersonalStatExcluded(t)).reduce((s,t)=>s+spendAmt(t),0) - subsidySum(t=>t.date>=curFrom&&t.date<=curTo);
+  const curInc   = DB.transactions.filter(t=>t.date>=curFrom&&t.date<=curTo&&t.amount>0&&!isPersonalStatExcluded(t)).reduce((s,t)=>s+t.amount,0);
   // 上期：同樣30天往前推一個月
   const prevFrom = new Date(curFrom); prevFrom.setMonth(prevFrom.getMonth()-1);
   const prevTo   = new Date(curTo);   prevTo.setMonth(prevTo.getMonth()-1);
   const pf = (prevFrom.getFullYear()+'-'+String(prevFrom.getMonth()+1).padStart(2,'0')+'-'+String(prevFrom.getDate()).padStart(2,'0')), pt = (prevTo.getFullYear()+'-'+String(prevTo.getMonth()+1).padStart(2,'0')+'-'+String(prevTo.getDate()).padStart(2,'0'));
-  const prevSpend = DB.transactions.filter(t=>t.date>=pf&&t.date<=pt&&t.amount<0&&!isStatExcluded(t)).reduce((s,t)=>s+spendAmt(t),0) - subsidySum(t=>t.date>=pf&&t.date<=pt);
-  const prevInc   = DB.transactions.filter(t=>t.date>=pf&&t.date<=pt&&t.amount>0&&!isStatExcluded(t)).reduce((s,t)=>s+t.amount,0);
+  const prevSpend = DB.transactions.filter(t=>t.date>=pf&&t.date<=pt&&t.amount<0&&!isPersonalStatExcluded(t)).reduce((s,t)=>s+spendAmt(t),0) - subsidySum(t=>t.date>=pf&&t.date<=pt);
+  const prevInc   = DB.transactions.filter(t=>t.date>=pf&&t.date<=pt&&t.amount>0&&!isPersonalStatExcluded(t)).reduce((s,t)=>s+t.amount,0);
   const spDiff = prevSpend>0 ? Math.round((curSpend-prevSpend)/prevSpend*100) : null;
   const inDiff = prevInc>0  ? Math.round((curInc-prevInc)/prevInc*100) : null;
   const diffBadge = (diff,reverse) => {
@@ -9456,36 +9504,37 @@ function renderAnalytics() {
     <div style="font-size:10px;color:var(--tx-muted);width:100%;margin-top:4px">📅 本期：${curFrom.slice(5)} ～ ${curTo.slice(5)}　上期：${pf.slice(5)} ～ ${pt.slice(5)}</div>
   </div>`;
 
+  const CT = chartTheme(); // 圖表配色（科技主題才會變）
   const months=['01','02','03','04','05','06','07','08','09','10','11','12'];
   const mLabels=['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'];
-  const mSp=months.map(m=>DB.transactions.filter(t=>t.date.startsWith(year+'-'+m)&&t.amount<0&&!isStatExcluded(t)).reduce((s,t)=>s+spendAmt(t),0) - subsidySum(t=>t.date.startsWith(year+'-'+m)));
-  const mIn=months.map(m=>DB.transactions.filter(t=>t.date.startsWith(year+'-'+m)&&t.amount>0&&!isStatExcluded(t)).reduce((s,t)=>s+t.amount,0));
+  const mSp=months.map(m=>DB.transactions.filter(t=>t.date.startsWith(year+'-'+m)&&t.amount<0&&!isPersonalStatExcluded(t)).reduce((s,t)=>s+spendAmt(t),0) - subsidySum(t=>t.date.startsWith(year+'-'+m)));
+  const mIn=months.map(m=>DB.transactions.filter(t=>t.date.startsWith(year+'-'+m)&&t.amount>0&&!isPersonalStatExcluded(t)).reduce((s,t)=>s+t.amount,0));
 
   if (charts.trend) charts.trend.destroy();
   charts.trend=new Chart(document.getElementById('trendChart').getContext('2d'),{
     type:'line',data:{labels:mLabels,datasets:[
-      {label:'支出',data:mSp,borderColor:'#C8102E',backgroundColor:'rgba(200,16,46,0.1)',tension:.4,fill:true,pointBackgroundColor:'#C8102E',pointRadius:4},
-      {label:'收入',data:mIn,borderColor:'#00C853',backgroundColor:'rgba(0,200,83,0.1)',tension:.4,fill:true,pointBackgroundColor:'#00C853',pointRadius:4}
+      {label:'支出',data:mSp,borderColor:CT.spend,backgroundColor:CT.spendFill,tension:.4,fill:true,pointBackgroundColor:CT.spend,pointRadius:4},
+      {label:'收入',data:mIn,borderColor:CT.income,backgroundColor:CT.incomeFill,tension:.4,fill:true,pointBackgroundColor:CT.income,pointRadius:4}
     ]},
-    options:{responsive:true,plugins:{legend:{labels:{color:'#8080A8'}}},scales:{x:{ticks:{color:'#8080A8'},grid:{color:'rgba(255,255,255,0.04)'}},y:{ticks:{color:'#8080A8',callback:v2=>'NT$'+v2.toLocaleString()},grid:{color:'rgba(255,255,255,0.04)'}}}}
+    options:{responsive:true,plugins:{legend:{labels:{color:CT.text}}},scales:{x:{ticks:{color:CT.text},grid:{color:CT.grid}},y:{ticks:{color:CT.text,callback:v2=>'NT$'+v2.toLocaleString()},grid:{color:CT.grid}}}}
   });
 
   const catSp=DB.categories.map(c=>catMonthSpend(c.id));
   if (charts.cat) charts.cat.destroy();
   charts.cat=new Chart(document.getElementById('catChart').getContext('2d'),{
-    type:'doughnut',data:{labels:DB.categories.map(c=>c.name),datasets:[{data:catSp,backgroundColor:DB.categories.map(c=>c.color),borderWidth:2,borderColor:'#1A1A2E'}]},
-    options:{responsive:true,maintainAspectRatio:true,plugins:{legend:{labels:{color:'#8080A8',font:{size:10},boxWidth:12,padding:8},position:'right'}}}
+    type:'doughnut',data:{labels:DB.categories.map(c=>c.name),datasets:[{data:catSp,backgroundColor:DB.categories.map(c=>c.color),borderWidth:2,borderColor:CT.border}]},
+    options:{responsive:true,maintainAspectRatio:true,plugins:{legend:{labels:{color:CT.text,font:{size:10},boxWidth:12,padding:8},position:'right'}}}
   });
 
-  const catYr=DB.categories.map(c=>DB.transactions.filter(t=>t.category===c.id&&t.date.startsWith(year)&&t.amount<0&&!isStatExcluded(t)).reduce((s,t)=>s+spendAmt(t),0));
+  const catYr=DB.categories.map(c=>DB.transactions.filter(t=>t.category===c.id&&t.date.startsWith(year)&&t.amount<0&&!isPersonalStatExcluded(t)).reduce((s,t)=>s+spendAmt(t),0));
   if (charts.catBar) charts.catBar.destroy();
   charts.catBar=new Chart(document.getElementById('catBarChart').getContext('2d'),{
     type:'bar',data:{labels:DB.categories.map(c=>c.name),datasets:[{label:'年度支出',data:catYr,backgroundColor:DB.categories.map(c=>c.color+'cc'),borderRadius:5}]},
-    options:{responsive:true,plugins:{legend:{labels:{color:'#8080A8'}}},scales:{x:{ticks:{color:'#8080A8'},grid:{display:false}},y:{ticks:{color:'#8080A8',callback:v2=>'NT$'+v2.toLocaleString()},grid:{color:'rgba(255,255,255,0.04)'}}}}
+    options:{responsive:true,plugins:{legend:{labels:{color:CT.text}}},scales:{x:{ticks:{color:CT.text},grid:{display:false}},y:{ticks:{color:CT.text,callback:v2=>'NT$'+v2.toLocaleString()},grid:{color:CT.grid}}}}
   });
 
   // ── 消費週期分析熱力圖 ──────────────────────────────────────
-  const ytxnSpend = DB.transactions.filter(t=>t.date.startsWith(year)&&t.amount<0&&!isStatExcluded(t));
+  const ytxnSpend = DB.transactions.filter(t=>t.date.startsWith(year)&&t.amount<0&&!isPersonalStatExcluded(t));
   // 星期統計
   const wdNames = ['日','一','二','三','四','五','六'];
   const wdTotals = Array(7).fill(0), wdCounts = Array(7).fill(0);
@@ -9550,7 +9599,7 @@ function renderAnalytics() {
     const cells = row.map((v,da) => {
       const ratio=v/gridMax; const alpha=ratio<0.05?0.04:0.08+ratio*0.78;
       const bg=v>0?`rgba(0,87,184,${alpha.toFixed(2)})`:'transparent';
-      const bdr=v>0?`rgba(0,87,184,${(alpha*0.5).toFixed(2)})`:'rgba(255,255,255,0.04)';
+      const bdr=v>0?`rgba(0,87,184,${(alpha*0.5).toFixed(2)})`:CT.grid;
       const tc=ratio>0.55?'#fff':'var(--tx-secondary)';
       const label=v>0?'$'+Math.round(v/1000)+'K':'';
       return `<div title="${mo+1}月${da+1}日 NT$${Math.round(v).toLocaleString()}" style="aspect-ratio:1;border-radius:3px;background:${bg};border:1px solid ${bdr};display:flex;align-items:center;justify-content:center;min-width:0;overflow:hidden">
@@ -9590,18 +9639,18 @@ function renderAnalytics() {
   // ── 月度收支對比圖 ──────────────────────────────────────────
   if (charts.incomeExpense) { charts.incomeExpense.destroy(); delete charts.incomeExpense; }
   const ieLabels = mLabels;
-  const incomeData  = months.map(m=>DB.transactions.filter(t=>t.date.startsWith(year+'-'+m)&&t.amount>0&&!isStatExcluded(t)).reduce((s,t)=>s+t.amount,0));
-  const expenseData = months.map(m=>DB.transactions.filter(t=>t.date.startsWith(year+'-'+m)&&t.amount<0&&!isStatExcluded(t)).reduce((s,t)=>s+spendAmt(t),0) - subsidySum(t=>t.date.startsWith(year+'-'+m)));
+  const incomeData  = months.map(m=>DB.transactions.filter(t=>t.date.startsWith(year+'-'+m)&&t.amount>0&&!isPersonalStatExcluded(t)).reduce((s,t)=>s+t.amount,0));
+  const expenseData = months.map(m=>DB.transactions.filter(t=>t.date.startsWith(year+'-'+m)&&t.amount<0&&!isPersonalStatExcluded(t)).reduce((s,t)=>s+spendAmt(t),0) - subsidySum(t=>t.date.startsWith(year+'-'+m)));
   const ieCtx = document.getElementById('incomeExpenseChart');
   if (ieCtx) charts.incomeExpense = new Chart(ieCtx.getContext('2d'),{
     type:'bar',
     data:{labels:ieLabels,datasets:[
-      {label:'收入',data:incomeData,backgroundColor:'rgba(0,200,81,0.7)',borderRadius:4},
-      {label:'支出',data:expenseData,backgroundColor:'rgba(200,16,46,0.7)',borderRadius:4}
+      {label:'收入',data:incomeData,backgroundColor:CT.incomeBar,borderRadius:4},
+      {label:'支出',data:expenseData,backgroundColor:CT.spendBar,borderRadius:4}
     ]},
-    options:{responsive:true,plugins:{legend:{labels:{color:'#8080A8'}}},
-      scales:{x:{ticks:{color:'#8080A8'},grid:{display:false}},
-              y:{beginAtZero:true,ticks:{color:'#8080A8',callback:v=>'NT$'+v.toLocaleString()},grid:{color:'rgba(255,255,255,0.04)'}}}}
+    options:{responsive:true,plugins:{legend:{labels:{color:CT.text}}},
+      scales:{x:{ticks:{color:CT.text},grid:{display:false}},
+              y:{beginAtZero:true,ticks:{color:CT.text,callback:v=>'NT$'+v.toLocaleString()},grid:{color:CT.grid}}}}
   });
 
   // ── 信用卡各卡消費比較（薪資週期）──────────────────────────
@@ -9609,7 +9658,7 @@ function renderAnalytics() {
   const { from: cycleFrom, to: cycleTo } = getSalaryCycle();
   const cardLabels = DB.creditCards.map(c=>c.name);
   const cardData   = DB.creditCards.map(c=>DB.transactions.filter(t=>
-    t.date>=cycleFrom&&t.date<=cycleTo&&t.amount<0&&!t.isPayment&&
+    t.date>=cycleFrom&&t.date<=cycleTo&&t.amount<0&&!t.isPayment&&!isBizTxn(t)&&
     (t.sourceId===c.id||(t.cardId&&t.cardId===c.id))
   ).reduce((s,t)=>s+spendAmt(t),0));
   const ccCtx = document.getElementById('cardCompareChart');
@@ -9617,8 +9666,8 @@ function renderAnalytics() {
     type:'bar',
     data:{labels:cardLabels,datasets:[{label:'本期消費',data:cardData,backgroundColor:DB.creditCards.map(c=>(c.color||'#0057B8')+'cc'),borderRadius:5}]},
     options:{responsive:true,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>'NT$'+ctx.parsed.y.toLocaleString()}}},
-      scales:{x:{ticks:{color:'#8080A8'},grid:{display:false}},
-              y:{beginAtZero:true,ticks:{color:'#8080A8',callback:v=>'NT$'+v.toLocaleString()},grid:{color:'rgba(255,255,255,0.04)'}}}}
+      scales:{x:{ticks:{color:CT.text},grid:{display:false}},
+              y:{beginAtZero:true,ticks:{color:CT.text,callback:v=>'NT$'+v.toLocaleString()},grid:{color:CT.grid}}}}
   });
 }
 
