@@ -10626,7 +10626,16 @@ function renderLayerPicker(baseId, layers, selectedValue, emptyLabel) {
 }
 function toggleLayerPicker(baseId) {
   document.querySelectorAll('.layer-picker-menu.open').forEach(m => { if (m.id !== baseId+'_menu') m.classList.remove('open'); });
-  document.getElementById(baseId+'_menu')?.classList.toggle('open');
+  const menu = document.getElementById(baseId+'_menu');
+  menu?.classList.toggle('open');
+  // 展開時若清單超出畫面，自動捲動到整個清單可見（本來就看得到則不動）
+  if (menu && menu.classList.contains('open')) {
+    requestAnimationFrame(() => {
+      const r  = menu.getBoundingClientRect();
+      const vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+      if (r.bottom > vh - 8 || r.top < 0) menu.scrollIntoView({ behavior:'smooth', block:'nearest' });
+    });
+  }
 }
 function selectLayerPickerOption(baseId, value) {
   const items = window._layerPickerData[baseId] || [];
