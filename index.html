@@ -195,7 +195,7 @@
   /* 外觀設定彈窗 */
   .ap-lb{font-size:11px;color:var(--tx-muted);letter-spacing:1px;margin:14px 0 6px}
   .ap-lb:first-child{margin-top:0}
-  .ap-modes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+  .ap-modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
   .ap-mode{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0;border-radius:10px;border:1px solid var(--bdr-subtle);background:var(--bg-secondary);color:var(--tx-secondary);font:inherit;font-size:11px;cursor:pointer}
   .ap-mode span{font-size:18px}
   .ap-mode.on{border-color:var(--m-blue);color:var(--tx-primary);box-shadow:0 0 0 1px var(--m-blue)}
@@ -373,7 +373,7 @@
 /* 底部合計 */
 .ccov-foot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px;padding-top:10px;
   border-top:1px solid var(--bdr-normal);text-align:center}
-.ccov-foot span{display:block;font-size:10px;color:var(--tx-muted);letter-spacing:1px}
+.ccov-foot > div > span{display:block;font-size:10px;color:var(--tx-muted);letter-spacing:1px}
 .ccov-foot b{font-size:17px;font-weight:700;color:var(--tx-primary)}
 .ccov-foot div:nth-child(2) b{color:var(--tx-blue)}
 
@@ -387,6 +387,189 @@
   .ccov-pill b{font-size:14px}
 }
 body.anim-none .ccov-tile.ccov-cur .ccov-node i, body.anim-none .ccov-stripe, body.anim-none .ccov-chip{animation:none !important}
+/* 出差代墊區分 */
+.ccov-pill span small{display:block;font-size:9px;color:var(--tx-muted);line-height:1}
+.ccov-alert.biz{color:var(--tx-primary);background:color-mix(in srgb,var(--tx-warning) 9%,transparent);border-color:color-mix(in srgb,var(--tx-warning) 35%,transparent)}
+.ccov-alert.biz b{color:var(--tx-warning)}
+.ccov-tile-biz{font-size:11px;color:var(--tx-secondary);margin-top:2px;white-space:nowrap}
+.ccov-tile-biz b{font-size:13px;color:var(--tx-primary)}
+.ccov-tile-biz.pend b{color:var(--tx-warning)}
+.ccov-cell-biz{font-size:10px;color:var(--tx-secondary);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.ccov-cell-biz b{font-size:12px;color:var(--tx-primary)}
+.ccov-cell-biz.pend b{color:var(--tx-warning)}
+.ccov-foot small{display:block;font-size:10px;color:var(--tx-muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ccov-note{font-size:10px;color:var(--tx-muted);text-align:center;margin-top:8px}
+.ccov-kpis.six{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ccov-kpis .biz span{color:var(--tx-warning)}
+.ccov-layer-top em.biz,.ccov-tx-desc em.biz{color:var(--tx-warning);border:1px solid color-mix(in srgb,var(--tx-warning) 50%,transparent);padding:0 5px;border-radius:4px;margin-left:6px}
+.ccov-layer-top em.biz{margin-left:0}
+@media (max-width:420px){ .ccov-kpis.six{grid-template-columns:repeat(3,minmax(0,1fr))} .ccov-kpis.six b{font-size:13px} }
+.ccov-kpis .biz small{display:block;font-size:10px;color:var(--tx-warning);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  /* ══════════════════════════════════════════════════════════════
+     科技主題 ×3：HUD 抬頭顯示器（hud-theme）／賽博龐克霓虹（cyber-theme）／未來玻璃面板（glass-theme）
+     套用方式：設定 → 外觀主題 → 主題模式；皆以深色為底，只覆蓋變數與少數寫死顏色的元件
+     信用卡卡面主題（data-theme）與分層顏色維持使用者設定
+     ══════════════════════════════════════════════════════════════ */
+  body.hud-theme{
+    --m-blue:#00b8d4;--m-blue-light:#00e5ff;--m-violet:#00838f;--m-red:#ff9100;--m-red-light:#ffb547;
+    --bg-base:#01070b;--bg-primary:#020c12;--bg-secondary:#04141c;--bg-card:#061a24;--bg-card-hov:#08222e;--bg-input:#03121a;--bg-modal:#041820;
+    --bdr-subtle:rgba(0,229,255,.10);--bdr-normal:rgba(0,229,255,.22);--bdr-accent:rgba(0,229,255,.6);--bdr-red:rgba(255,92,122,.5);
+    --tx-primary:#d8fbff;--tx-secondary:#6fb8c6;--tx-muted:#3f7884;--tx-blue:#00e5ff;--tx-red:#ff5c7a;--tx-green:#3dffa8;--tx-warning:#ffb547;
+    --ok:#00e676;--err:#ff3d5a;--warn:#ffab40;--ok-bg:rgba(0,230,118,.1);--err-bg:rgba(255,61,90,.1);--warn-bg:rgba(255,171,64,.1);
+    --glo-blue:0 0 16px rgba(0,229,255,.35);--glo-red:0 0 14px rgba(255,92,122,.35);
+    --glass-bg:rgba(2,34,44,.55);--glass-border:rgba(0,229,255,.24);--glass-shadow:inset 0 0 22px rgba(0,229,255,.05),0 0 0 1px rgba(0,229,255,.04);
+    --r:3px;--r-lg:4px;
+    background:#01070b !important;
+  }
+  body.cyber-theme{
+    --m-blue:#ff2bd6;--m-blue-light:#ff6be6;--m-violet:#00d9ff;--m-red:#ff3864;--m-red-light:#ff6b8b;
+    --bg-base:#07030d;--bg-primary:#0b0614;--bg-secondary:#140a22;--bg-card:#170b26;--bg-card-hov:#1f0f33;--bg-input:#10071c;--bg-modal:#12081f;
+    --bdr-subtle:rgba(255,43,214,.13);--bdr-normal:rgba(255,43,214,.26);--bdr-accent:rgba(0,255,240,.6);--bdr-red:rgba(255,42,109,.55);
+    --tx-primary:#f6ecff;--tx-secondary:#b88ed9;--tx-muted:#74559a;--tx-blue:#00fff0;--tx-red:#ff3d81;--tx-green:#39ff88;--tx-warning:#fcee0a;
+    --ok:#39ff88;--err:#ff2a6d;--warn:#fcee0a;--ok-bg:rgba(57,255,136,.1);--err-bg:rgba(255,42,109,.12);--warn-bg:rgba(252,238,10,.1);
+    --glo-blue:0 0 16px rgba(255,43,214,.45);--glo-red:0 0 14px rgba(255,42,109,.45);
+    --glass-bg:rgba(23,11,38,.84);--glass-border:rgba(255,43,214,.38);--glass-shadow:0 0 14px rgba(255,43,214,.22),inset 0 0 18px rgba(255,43,214,.07);
+    --r:2px;--r-lg:3px;
+    background:#07030d !important;
+  }
+  body.glass-theme{
+    --m-blue:#5aa9ff;--m-blue-light:#9fd0ff;--m-violet:#9b7bff;--m-red:#ff6b8a;--m-red-light:#ff9bb0;
+    --bg-base:#060a16;--bg-primary:#0a1020;--bg-secondary:#121a2e;--bg-card:#0f1729;--bg-card-hov:#16203a;--bg-input:#0c1324;--bg-modal:#10182b;
+    --bdr-subtle:rgba(255,255,255,.08);--bdr-normal:rgba(255,255,255,.16);--bdr-accent:rgba(159,208,255,.5);
+    --tx-primary:#eef4ff;--tx-secondary:#9fb3d6;--tx-muted:#62759b;--tx-blue:#9fd0ff;--tx-red:#ff8fa3;--tx-green:#7cf5c0;--tx-warning:#ffd27a;
+    --ok:#5ee6a8;--err:#ff6b8a;--warn:#ffc35c;
+    --glo-blue:0 0 18px rgba(159,208,255,.22);--glo-red:0 0 14px rgba(255,143,163,.25);
+    --glass-bg:rgba(255,255,255,.07);--glass-border:rgba(255,255,255,.18);--glass-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 12px 32px rgba(0,0,0,.38);
+    --r:12px;--r-lg:20px;
+    background:radial-gradient(110% 60% at 15% 0%,#1b3a6b 0%,transparent 55%),radial-gradient(90% 60% at 100% 100%,#2b1d5c 0%,transparent 60%),#060a16 fixed !important;
+  }
+
+  /* ── 共用：粒子背景只在玻璃主題保留；外框呼吸光環改用主題色 ── */
+  body.hud-theme #particleCanvas, body.cyber-theme #particleCanvas{display:none !important}
+  body.glass-theme #particleCanvas{opacity:.3}
+  body.hud-theme #mPowerBorder{animation:hudBorder 5s ease-in-out infinite !important}
+  body.cyber-theme #mPowerBorder{animation:cyberBorder 4s steps(1,end) infinite !important}
+  body.glass-theme #mPowerBorder{animation:none !important;box-shadow:inset 0 0 60px rgba(159,208,255,.06) !important}
+  @keyframes hudBorder{0%,100%{box-shadow:0 0 0 1px rgba(0,229,255,.55),inset 0 0 24px rgba(0,229,255,.12)}50%{box-shadow:0 0 0 1px rgba(0,229,255,.85),inset 0 0 40px rgba(0,229,255,.2)}}
+  @keyframes cyberBorder{0%{box-shadow:0 0 0 2px rgba(255,43,214,.8),inset 0 0 30px rgba(255,43,214,.18)}50%{box-shadow:0 0 0 2px rgba(0,255,240,.75),inset 0 0 30px rgba(0,255,240,.15)}}
+  body.hud-theme .topnav,body.cyber-theme .topnav,body.glass-theme .topnav{background:color-mix(in srgb,var(--bg-primary) 82%,transparent) !important}
+  body.hud-theme .sidebar,body.cyber-theme .sidebar{background:color-mix(in srgb,var(--bg-primary) 92%,transparent) !important}
+  body.glass-theme .sidebar{background:rgba(10,16,32,.72) !important}
+  body.hud-theme .mobile-bottom-nav,body.cyber-theme .mobile-bottom-nav{background:color-mix(in srgb,var(--bg-primary) 90%,transparent) !important}
+  body.glass-theme .mobile-bottom-nav{background:rgba(14,22,42,.7) !important}
+  body.hud-theme .modal,body.cyber-theme .modal{background:color-mix(in srgb,var(--bg-modal) 96%,transparent) !important}
+  body.glass-theme .modal{background:rgba(16,24,43,.9) !important}
+  body.hud-theme .nav-item.active,body.cyber-theme .nav-item.active,body.glass-theme .nav-item.active{background:color-mix(in srgb,var(--tx-blue) 12%,transparent) !important;color:var(--tx-blue) !important;border-color:var(--bdr-accent) !important}
+  body.hud-theme .btn-ghost,body.cyber-theme .btn-ghost{background:transparent !important;border-color:var(--bdr-normal) !important;color:var(--tx-secondary) !important}
+  body.glass-theme .btn-ghost{background:rgba(255,255,255,.07) !important;border-color:rgba(255,255,255,.18) !important;color:var(--tx-primary) !important}
+  body.hud-theme .stat-value.blue .stat-val,body.cyber-theme .stat-value.blue .stat-val,body.glass-theme .stat-value.blue .stat-val{background:linear-gradient(135deg,var(--m-blue-light),var(--m-violet));-webkit-background-clip:text;background-clip:text}
+  body.hud-theme .fnp-display,body.cyber-theme .fnp-display,body.glass-theme .fnp-display{background:linear-gradient(135deg,var(--m-blue-light),var(--m-red));-webkit-background-clip:text;background-clip:text}
+  body.hud-theme .ap-mode.on,body.cyber-theme .ap-mode.on,body.glass-theme .ap-mode.on{border-color:var(--tx-blue);box-shadow:0 0 0 1px var(--tx-blue)}
+
+  /* ── A. HUD 抬頭顯示器 ── */
+  body.hud-theme::before{display:block !important;content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+    background-image:linear-gradient(rgba(0,229,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,.05) 1px,transparent 1px) !important;background-size:22px 22px !important}
+  body#appBody.hud-theme::after{content:'';position:fixed;left:0;right:0;top:0;bottom:auto;height:160px;z-index:9996;pointer-events:none;
+    background:linear-gradient(180deg,transparent,rgba(0,229,255,.07) 50%,transparent) !important;background-size:auto !important;
+    animation:hudScan 7s linear infinite}
+  @keyframes hudScan{from{transform:translateY(-160px)}to{transform:translateY(100vh)}}
+  body.hud-theme .nav-logo-badge{background:transparent;border:1px solid var(--tx-blue);color:var(--tx-blue);box-shadow:inset 0 0 10px rgba(0,229,255,.45),0 0 8px rgba(0,229,255,.35);border-radius:3px}
+  body.hud-theme .nav-logo-text{color:var(--tx-blue);text-shadow:0 0 8px rgba(0,229,255,.7);letter-spacing:4px}
+  body.hud-theme .page-title{color:var(--tx-blue);text-shadow:0 0 10px rgba(0,229,255,.45)}
+  body.hud-theme .page-title::before{background:var(--tx-blue) !important;box-shadow:0 0 8px var(--tx-blue);width:3px}
+  body.hud-theme .stat-label::before,body.hud-theme .chart-title::before{content:'▍';color:var(--tx-blue);margin-right:4px;background:none;width:auto;height:auto}
+  body.hud-theme .stat-card,body.hud-theme .settings-section,body.hud-theme .chart-box,body.hud-theme .table-container,
+  body.hud-theme .install-item,body.hud-theme .ccov,body.hud-theme .fcal-cal,body.hud-theme .fcal-box,body.hud-theme .dls-result{
+    background:
+      linear-gradient(var(--tx-blue),var(--tx-blue)) left top/14px 2px no-repeat,
+      linear-gradient(var(--tx-blue),var(--tx-blue)) left top/2px 14px no-repeat,
+      linear-gradient(var(--tx-blue),var(--tx-blue)) right bottom/14px 2px no-repeat,
+      linear-gradient(var(--tx-blue),var(--tx-blue)) right bottom/2px 14px no-repeat,
+      var(--glass-bg) !important;
+    border:1px solid var(--glass-border) !important;border-radius:4px !important;
+    box-shadow:var(--glass-shadow) !important;
+  }
+  body.hud-theme .ccov::before{display:none}
+  body.hud-theme .stat-card::before{background:var(--tx-blue);height:1px}
+  body.hud-theme .stat-value,body.hud-theme .account-balance:not(.negative),body.hud-theme .ccov-tile-amt,body.hud-theme .dls-result-big{text-shadow:0 0 12px rgba(0,229,255,.45)}
+  body.hud-theme .btn-primary,body.hud-theme .nav-add-btn{background:var(--tx-blue) !important;color:#02141b !important;border:1px solid var(--tx-blue) !important;font-weight:700;
+    box-shadow:0 0 14px rgba(0,229,255,.45) !important;animation:none !important;border-radius:2px !important;
+    clip-path:polygon(7px 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%,0 7px)}
+  body.hud-theme .btn-danger{background:transparent !important;color:var(--tx-red) !important;border:1px solid var(--tx-red) !important;box-shadow:none !important}
+  body.hud-theme .dash-filter-btn.active,body.hud-theme .settings-tab.active,body.hud-theme .pager-btn.active{background:var(--tx-blue) !important;color:#02141b !important;border-color:var(--tx-blue) !important;box-shadow:0 0 10px rgba(0,229,255,.45) !important}
+  body.hud-theme .prog-bar,body.hud-theme .dls-progress div,body.hud-theme .ccov-prog-bar s{background:repeating-linear-gradient(90deg,var(--tx-blue) 0 6px,transparent 6px 8px) !important}
+  body.hud-theme .mbn-item.active{color:var(--tx-blue)}
+  body.hud-theme .mbn-fab-center,body.hud-theme .fab-btn{background:#021015 !important;border:2px solid var(--tx-blue) !important;box-shadow:0 0 0 3px rgba(0,229,255,.15),0 0 16px rgba(0,229,255,.5) !important}
+  body.hud-theme .mbn-fab-center::before,body.hud-theme .fab-btn::before{background:radial-gradient(circle,rgba(0,229,255,.35),rgba(0,229,255,.05) 70%) !important;box-shadow:none !important}
+  body.hud-theme .mbn-fab-icon,body.hud-theme .fab-btn .fab-icon{color:var(--tx-blue) !important}
+  body.hud-theme .form-input,body.hud-theme .form-select{border-radius:2px}
+  body.hud-theme .ccov-card,body.hud-theme .ccov-cell,body.hud-theme .ccov-detail,body.hud-theme .ccov-pill,body.hud-theme .ccov-alert{border-radius:3px}
+
+  /* ── B. 賽博龐克霓虹 ── */
+  body.cyber-theme::before{display:block !important;content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:radial-gradient(70% 45% at 0% 0%,rgba(255,43,214,.16),transparent 60%),radial-gradient(60% 45% at 100% 100%,rgba(0,255,240,.12),transparent 60%),
+      repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px) !important}
+  body#appBody.cyber-theme::after{display:none}
+  body.cyber-theme .nav-logo-badge{background:var(--m-blue);color:#07030d;border-radius:2px;box-shadow:3px 3px 0 var(--tx-blue);transform:skewX(-8deg)}
+  body.cyber-theme .nav-logo-text,body.cyber-theme .page-title{color:#fff;text-shadow:2px 0 rgba(255,43,214,.9),-2px 0 rgba(0,255,240,.9);animation:cyberGlitch 6s infinite}
+  body.cyber-theme .page-title::before{background:linear-gradient(var(--m-blue),var(--tx-blue)) !important;box-shadow:0 0 10px var(--m-blue)}
+  @keyframes cyberGlitch{0%,90%,100%{transform:none;text-shadow:2px 0 rgba(255,43,214,.9),-2px 0 rgba(0,255,240,.9)}
+    91%{transform:translateX(-2px) skewX(-6deg);text-shadow:-3px 0 rgba(255,43,214,.9),3px 0 rgba(0,255,240,.9)}
+    93%{transform:translateX(2px);text-shadow:4px 0 rgba(255,43,214,.9),-1px 0 rgba(0,255,240,.9)}
+    95%{transform:translateX(-1px) skewX(4deg)}}
+  body.cyber-theme .stat-card,body.cyber-theme .settings-section,body.cyber-theme .chart-box,body.cyber-theme .table-container,
+  body.cyber-theme .install-item,body.cyber-theme .ccov,body.cyber-theme .fcal-cal,body.cyber-theme .fcal-box,body.cyber-theme .dls-result{
+    background:var(--glass-bg) !important;border:1px solid var(--m-blue) !important;border-radius:3px !important;
+    box-shadow:0 0 12px rgba(255,43,214,.35),inset 0 0 18px rgba(255,43,214,.08) !important}
+  body.cyber-theme .stat-card:nth-child(even){border-color:var(--tx-blue) !important;box-shadow:0 0 12px rgba(0,255,240,.3),inset 0 0 18px rgba(0,255,240,.07) !important}
+  body.cyber-theme .ccov::before{background:radial-gradient(80% 60% at 0% 0%,rgba(255,43,214,.14),transparent 60%),radial-gradient(60% 50% at 100% 100%,rgba(0,255,240,.1),transparent 60%)}
+  body.cyber-theme .stat-label,body.cyber-theme .ccov-title-en{color:var(--tx-blue)}
+  body.cyber-theme .account-balance:not(.negative),body.cyber-theme .ccov-tile-amt,body.cyber-theme .dls-result-big{text-shadow:1.5px 0 rgba(255,43,214,.85),-1.5px 0 rgba(0,255,240,.85)}
+  body.cyber-theme .btn-primary,body.cyber-theme .nav-add-btn{background:var(--m-blue) !important;color:#07030d !important;border:none !important;font-weight:700;border-radius:0 !important;
+    animation:none !important;box-shadow:0 0 14px rgba(255,43,214,.55) !important;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);padding-left:20px;padding-right:20px}
+  body.cyber-theme .nav-add-btn{background:var(--tx-warning) !important;box-shadow:0 0 12px rgba(252,238,10,.45) !important}
+  body.cyber-theme .btn-danger{background:transparent !important;color:var(--tx-red) !important;border:1px solid var(--tx-red) !important;box-shadow:0 0 8px rgba(255,42,109,.4) !important}
+  body.cyber-theme .dash-filter-btn.active,body.cyber-theme .settings-tab.active,body.cyber-theme .pager-btn.active{background:var(--m-blue) !important;color:#07030d !important;border-color:var(--m-blue) !important;box-shadow:0 0 10px rgba(255,43,214,.55) !important}
+  body.cyber-theme .mbn-item.active{color:var(--tx-warning)}
+  body.cyber-theme .mbn-item.active::before{background:var(--tx-warning);box-shadow:0 0 8px var(--tx-warning)}
+  body.cyber-theme .mbn-fab-center,body.cyber-theme .fab-btn{background:#07030d !important;border:2px solid var(--m-blue) !important;box-shadow:0 0 0 3px rgba(0,255,240,.25),0 0 18px rgba(255,43,214,.6) !important}
+  body.cyber-theme .mbn-fab-center::before,body.cyber-theme .fab-btn::before{background:radial-gradient(circle,#ff2bd6 0%,#7a0f6a 70%) !important;box-shadow:0 0 10px rgba(255,43,214,.7) !important}
+  body.cyber-theme .ccov-cell.on{background:color-mix(in srgb,var(--m-blue) 22%,var(--bg-card))}
+  body.cyber-theme .ccov-card,body.cyber-theme .ccov-cell,body.cyber-theme .ccov-detail,body.cyber-theme .ccov-pill,body.cyber-theme .ccov-alert{border-radius:2px}
+  body.cyber-theme .form-input,body.cyber-theme .form-select{border-radius:2px}
+
+  /* ── C. 未來玻璃面板 ── */
+  body.glass-theme::before{display:none !important}
+  body#appBody.glass-theme::after{display:none}
+  body.glass-theme .nav-logo-badge{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+  body.glass-theme .nav-logo-text{font-weight:500;letter-spacing:5px}
+  body.glass-theme .page-title{font-weight:500;letter-spacing:4px}
+  body.glass-theme .page-title::before{background:linear-gradient(var(--m-blue-light),var(--m-violet)) !important;border-radius:3px}
+  body.glass-theme .stat-card,body.glass-theme .settings-section,body.glass-theme .chart-box,body.glass-theme .table-container,
+  body.glass-theme .install-item,body.glass-theme .ccov,body.glass-theme .fcal-cal,body.glass-theme .fcal-box,body.glass-theme .dls-result{
+    background:var(--glass-bg) !important;border:1px solid var(--glass-border) !important;box-shadow:var(--glass-shadow) !important;
+    backdrop-filter:blur(22px) saturate(1.6) !important;-webkit-backdrop-filter:blur(22px) saturate(1.6) !important}
+  body.glass-theme .stat-value,body.glass-theme .account-balance{font-weight:500}
+  body.glass-theme .btn{border-radius:999px !important}
+  body.glass-theme .btn-primary,body.glass-theme .nav-add-btn{background:rgba(124,196,255,.88) !important;color:#06122a !important;border:1px solid rgba(255,255,255,.4) !important;font-weight:600;
+    animation:none !important;box-shadow:0 6px 18px rgba(90,169,255,.35),inset 0 1px 0 rgba(255,255,255,.5) !important;border-radius:999px !important}
+  body.glass-theme .btn-danger{background:rgba(255,107,138,.18) !important;color:#ffb3c2 !important;border:1px solid rgba(255,143,163,.45) !important;box-shadow:none !important}
+  body.glass-theme .dash-filter-btn.active,body.glass-theme .settings-tab.active,body.glass-theme .pager-btn.active{background:rgba(124,196,255,.85) !important;color:#06122a !important;border-color:transparent !important;box-shadow:0 4px 14px rgba(90,169,255,.35) !important}
+  body.glass-theme .mbn-fab-center,body.glass-theme .fab-btn{background:rgba(255,255,255,.14) !important;border:1px solid rgba(255,255,255,.4) !important;box-shadow:0 8px 22px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.4) !important;backdrop-filter:blur(16px)}
+  body.glass-theme .mbn-fab-center::before,body.glass-theme .fab-btn::before{background:radial-gradient(circle at 40% 30%,#bfe2ff,#5aa9ff 60%,#3b6fd1) !important;box-shadow:none !important}
+  body.glass-theme .ccov-card{border-radius:16px}
+  body.glass-theme .ccov-cell,body.glass-theme .ccov-detail{border-radius:12px}
+
+  /* 動畫強度「減少／無」：關掉掃描線、故障抖動 */
+  body.anim-none#appBody.hud-theme::after,body.anim-reduced#appBody.hud-theme::after{display:none}
+  body.anim-none.cyber-theme .page-title,body.anim-none.cyber-theme .nav-logo-text,
+  body.anim-reduced.cyber-theme .page-title,body.anim-reduced.cyber-theme .nav-logo-text{animation:none !important}
+  @media (prefers-reduced-motion: reduce){ body#appBody.hud-theme::after{display:none} body.cyber-theme .page-title,body.cyber-theme .nav-logo-text{animation:none} }
+  /* 信用卡／帳戶卡（預設卡面）：玻璃底層改用主題色，外框跟著主題 */
+  body.hud-theme .card-bg-layer.bg-glass,body.cyber-theme .card-bg-layer.bg-glass,body.glass-theme .card-bg-layer.bg-glass{background:var(--glass-bg)}
+  body.hud-theme .account-card[data-theme="default"],body.hud-theme .account-card:not([data-theme]){border:1px solid var(--glass-border) !important;border-radius:4px !important}
+  body.cyber-theme .account-card[data-theme="default"],body.cyber-theme .account-card:not([data-theme]){border:1px solid var(--m-blue) !important;box-shadow:0 0 12px rgba(255,43,214,.3) !important}
   </style>
   <link rel="icon" type="image/png" href="icon.png?v=2"><!-- 換圖時把 v=2 加 1，Safari 才會抓新圖 -->
   <link rel="apple-touch-icon" href="icon.png?v=2"><!-- 換圖時把 v=2 加 1，iPhone 才會抓新圖 -->
@@ -1249,6 +1432,21 @@ body.anim-none .ccov-tile.ccov-cur .ccov-node i, body.anim-none .ccov-stripe, bo
                 <div class="theme-mode-icon">✨</div>
                 <div class="theme-mode-label">奢華</div>
                 <div class="theme-mode-sub">絲絨與香檳金</div>
+              </div>
+              <div class="theme-mode-card" id="tcard-hud" onclick="setThemeMode('hud')">
+                <div class="theme-mode-icon">🛰️</div>
+                <div class="theme-mode-label">HUD</div>
+                <div class="theme-mode-sub">抬頭顯示器</div>
+              </div>
+              <div class="theme-mode-card" id="tcard-cyber" onclick="setThemeMode('cyber')">
+                <div class="theme-mode-icon">⚡</div>
+                <div class="theme-mode-label">賽博龐克</div>
+                <div class="theme-mode-sub">霓虹故障風</div>
+              </div>
+              <div class="theme-mode-card" id="tcard-glass" onclick="setThemeMode('glass')">
+                <div class="theme-mode-icon">💠</div>
+                <div class="theme-mode-label">玻璃面板</div>
+                <div class="theme-mode-sub">未來全息感</div>
               </div>
             </div>
             <div id="themeModeStatus" style="margin-top:10px;font-size:12px;color:var(--tx-secondary)"></div>
@@ -2328,10 +2526,16 @@ function getSunTimes(date) {
   return { sunrise: noon - ha/15, sunset: noon + ha/15 };
 }
 
+// 科技主題清單（主題模式 id → 圖示、名稱、狀態列顏色）
+const TECH_THEMES = {
+  hud:   { icon:'🛰️', name:'HUD',    sub:'抬頭顯示器', bar:'#01070B' },
+  cyber: { icon:'⚡',  name:'賽博龐克', sub:'霓虹故障風', bar:'#07030D' },
+  glass: { icon:'💠', name:'玻璃面板', sub:'未來全息感', bar:'#060A16' }
+};
 function applyTheme(theme) {
   const body = document.getElementById('appBody');
   const btn  = document.getElementById('themeToggle');
-  body.classList.remove('light-theme','oled-theme','luxury-theme');
+  body.classList.remove('light-theme','oled-theme','luxury-theme','hud-theme','cyber-theme','glass-theme');
   if (theme === 'light') {
     body.classList.add('light-theme');
     if (btn) btn.textContent = '☀️';
@@ -2342,11 +2546,15 @@ function applyTheme(theme) {
     body.classList.add('luxury-theme');
     if (btn) btn.textContent = '✨';
     luxLoadFonts();
+  } else if (TECH_THEMES[theme]) {
+    // 科技主題：HUD／賽博龐克／玻璃面板
+    body.classList.add(theme + '-theme');
+    if (btn) btn.textContent = TECH_THEMES[theme].icon;
   } else {
     if (btn) btn.textContent = '🌙';
   }
   const tc = document.querySelector('meta[name="theme-color"]');
-  if (tc) tc.setAttribute('content', theme === 'luxury' ? '#120D12' : theme === 'light' ? '#E0E4F0' : '#07070F');
+  if (tc) tc.setAttribute('content', theme === 'luxury' ? '#120D12' : theme === 'light' ? '#E0E4F0' : TECH_THEMES[theme] ? TECH_THEMES[theme].bar : '#07070F');
   luxDecor();
 }
 // ── 奢華主題：字體只在使用時才載入（Bodoni Moda、Noto Serif TC）──
@@ -2405,7 +2613,8 @@ function renderAppearancePanel() {
     nf: localStorage.getItem('mwallet_numfont')||'rajdhani',
     density: localStorage.getItem('mwallet_density')||'normal'
   };
-  const modes = [['auto','🌗','自動'],['light','☀️','淺色'],['dark','🌙','深色'],['oled','⬛','OLED'],['luxury','✨','奢華']];
+  const modes = [['auto','🌗','自動'],['light','☀️','淺色'],['dark','🌙','深色'],['oled','⬛','OLED'],['luxury','✨','奢華'],
+    ...Object.entries(TECH_THEMES).map(([k,t])=>[k,t.icon,t.name])];
   // 主題色：直接取設定頁色票的顏色與名稱，兩邊一致
   const accents = [...document.querySelectorAll('[id^="accent-"]')].filter(el=>el.querySelector('.accent-swatch')).map(el=>({
     key: el.id.replace('accent-',''), bg: el.querySelector('.accent-swatch').style.background, name: el.querySelector('span')?.textContent||'' }));
@@ -7581,14 +7790,26 @@ function ccovCardData(card) {
   if (sum[0] && sum[0].periodEnd === P.cur.periodEnd) P.cur.paid = sum[0].paid;
   if (sum[1] && sum[1].periodEnd === P.prev.periodEnd) P.prev.paid = sum[1].paid;
 
+  // 出差代墊：勾了「需追蹤核銷」的分層（與儀表板「出差代墊待收」同一套判斷）
+  const bizIds = new Set((card.layers||[]).filter(l => l.reimbursable).map(l => l.id));
+  Object.values(P).forEach(p => {
+    p.biz = 0; p.bizPending = 0;
+    bizIds.forEach(id => { if (p.layers[id]) p.biz += p.layers[id].amt; });
+  });
+  if (bizIds.size) DB.transactions.forEach(t => {
+    if (t.sourceType !== 'card' || t.sourceId !== card.id || t.isPayment || !(t.amount < 0) || t.reimbursed || !bizIds.has(t.layerId)) return;
+    const k = findP(t.date); if (k) P[k].bizPending += Math.abs(t.amount);
+  });
+
   Object.entries(P).forEach(([k, p]) => {
     p.key = k;
     p.total = Math.round(p.total); p.est = Math.round(p.est); p.paid = Math.round(p.paid);
+    p.biz = Math.round(p.biz); p.bizPending = Math.round(p.bizPending); p.personal = p.total - p.biz;
     p.unpaid = Math.max(0, p.total - p.paid);
     p.due = ccovDueDate(card, p.periodEnd);
     p.items.sort((a, b) => b.date.localeCompare(a.date));
   });
-  return { card, P };
+  return { card, P, bizIds };
 }
 
 // 每格的狀態文字與色調（ok 綠｜warn 橘｜danger 紅｜info 藍｜mute 灰）
@@ -7620,8 +7841,13 @@ function renderCCPeriodOverview() {
   const SUB  = { prev: '已出帳', cur: '累積中', next: '預排' };
 
   // 全部卡片合計
-  const T = { prev: { total:0, paid:0, unpaid:0, est:0 }, cur: { total:0, paid:0, unpaid:0, est:0 }, next: { total:0, paid:0, unpaid:0, est:0 } };
-  data.forEach(({ P }) => ['prev','cur','next'].forEach(k => { T[k].total += P[k].total; T[k].paid += P[k].paid; T[k].unpaid += P[k].unpaid; T[k].est += P[k].est; }));
+  const T = {};
+  ['prev','cur','next'].forEach(k => T[k] = { total:0, paid:0, unpaid:0, est:0, biz:0, bizPending:0, personal:0 });
+  data.forEach(({ P }) => ['prev','cur','next'].forEach(k => Object.keys(T[k]).forEach(f => T[k][f] += P[k][f])));
+  // 有任何卡設了代墊追蹤分層，才拆「個人／出差」；否則維持原本只顯示帳單金額
+  const split = data.some(d => d.bizIds.size);
+  const main = t => split ? t.personal : t.total;
+  const bizPendingAll = T.prev.bizPending + T.cur.bizPending + T.next.bizPending;
   // 上期最近的未繳截止日、本期最近的結帳日
   const prevUnpaid = data.filter(d => d.P.prev.unpaid >= 1).sort((a, b) => (a.P.prev.due||'9999').localeCompare(b.P.prev.due||'9999'));
   const nearestDue = prevUnpaid[0]?.P.prev.due || null;
@@ -7638,7 +7864,7 @@ function renderCCPeriodOverview() {
 
   // ── 收合時的簡要內容 ──
   if (collapsed) {
-    const pill = k => `<div class="ccov-pill ccov-${k}"><i></i><span>${NAME[k]}</span><b class="ccov-num">${ccovNum(k === 'prev' ? T.prev.unpaid : T[k].total)}</b>${k === 'prev' ? '<em>未繳</em>' : ''}</div>`;
+    const pill = k => `<div class="ccov-pill ccov-${k}"><i></i><span>${NAME[k]}${split && k !== 'prev' ? '<small>個人</small>' : ''}</span><b class="ccov-num">${ccovNum(k === 'prev' ? T.prev.unpaid : main(T[k]))}</b>${k === 'prev' ? '<em>未繳</em>' : ''}</div>`;
     let alert;
     if (prevUnpaid.length) {
       const d = prevUnpaid[0], days = d.P.prev.due ? ccovDaysTo(d.P.prev.due) : null;
@@ -7647,7 +7873,8 @@ function renderCCPeriodOverview() {
     } else {
       alert = `<div class="ccov-alert ok">✓ 上期帳單全部繳清・最近結帳 ${billDays <= 0 ? '今天' : billDays + ' 天後'}</div>`;
     }
-    el.innerHTML = `<div class="ccov collapsed">${head}<div class="ccov-mini">${pill('prev')}${pill('cur')}${pill('next')}</div>${alert}</div>`;
+    const bizAlert = bizPendingAll >= 1 ? `<div class="ccov-alert biz">🧾 出差代墊待核銷 <b class="ccov-num">NT$${ccovNum(bizPendingAll)}</b><span class="ccov-more">上期～下期</span></div>` : '';
+    el.innerHTML = `<div class="ccov collapsed">${head}<div class="ccov-mini">${pill('prev')}${pill('cur')}${pill('next')}</div>${alert}${bizAlert}</div>`;
     return;
   }
 
@@ -7667,8 +7894,9 @@ function renderCCPeriodOverview() {
     }
     return `<div class="ccov-tile ccov-${k}">
         <div class="ccov-node"><i></i></div>
-        <div class="ccov-tile-lbl">${NAME[k]}<small>${SUB[k]}</small></div>
-        <div class="ccov-tile-amt ccov-num">${ccovNum(t.total)}</div>
+        <div class="ccov-tile-lbl">${NAME[k]}<small>${SUB[k]}${split ? '・個人' : ''}</small></div>
+        <div class="ccov-tile-amt ccov-num">${ccovNum(main(t))}</div>
+        ${split ? `<div class="ccov-tile-biz${t.bizPending >= 1 ? ' pend' : ''}">🧾 出差 <b class="ccov-num">${ccovNum(t.biz)}</b></div>` : ''}
         <div class="ccov-tile-l2">${l2}</div>
         <div class="ccov-tile-l3">${l3}</div>
       </div>`;
@@ -7684,7 +7912,8 @@ function renderCCPeriodOverview() {
       const p = P[k], st = ccovStatus(p), on = ccovSel === card.id + '|' + k;
       return `<button type="button" class="ccov-cell ccov-${k}${on ? ' on' : ''}" onclick="selectCCOvCell('${card.id}','${k}')" aria-expanded="${on}">
           <span class="ccov-cell-lbl">${NAME[k]}<small>${ccovMD(p.periodStart)}–${ccovMD(p.periodEnd)}</small></span>
-          <span class="ccov-cell-amt ccov-num">${ccovNum(p.total)}</span>
+          <span class="ccov-cell-amt ccov-num">${ccovNum(split ? p.personal : p.total)}</span>
+          ${p.biz >= 1 ? `<span class="ccov-cell-biz${p.bizPending >= 1 ? ' pend' : ''}">🧾 出差 <b class="ccov-num">${ccovNum(p.biz)}</b></span>` : ''}
           <span class="ccov-chip ccov-tone-${st.c}">${st.t}</span>
         </button>`;
     }).join('');
@@ -7697,7 +7926,8 @@ function renderCCPeriodOverview() {
       </div>`;
   }).join('');
 
-  const foot = `<div class="ccov-foot">${['prev','cur','next'].map(k => `<div><span>${NAME[k]}合計</span><b class="ccov-num">${ccovNum(T[k].total)}</b></div>`).join('')}</div>`;
+  const foot = `<div class="ccov-foot">${['prev','cur','next'].map(k => `<div><span>${NAME[k]}${split ? '個人' : '合計'}</span><b class="ccov-num">${ccovNum(main(T[k]))}</b>${split ? `<small>帳單 <span class="ccov-num">${ccovNum(T[k].total)}</span></small><small>出差 <span class="ccov-num">${ccovNum(T[k].biz)}</span></small>` : ''}</div>`).join('')}</div>
+    ${split ? '<div class="ccov-note">大字為個人消費（不含出差代墊分層）；未繳與繳款進度仍以整張帳單計算</div>' : ''}`;
 
   el.innerHTML = `<div class="ccov">${head}${summary}<div class="ccov-cards">${rows}</div>${foot}</div>`;
 }
@@ -7707,6 +7937,8 @@ function ccovDetailHtml(card, p) {
   const NAME = { prev: '上期', cur: '本期', next: '下期' };
   const layerName = id => { const l = (card.layers||[]).find(x => x.id === id); return l ? l.label : '未分層'; };
   const layerColor = id => { const l = (card.layers||[]).find(x => x.id === id); return l?.color || 'var(--tx-muted)'; };
+  const isBiz = id => !!(card.layers||[]).find(x => x.id === id)?.reimbursable;
+  const hasBiz = (card.layers||[]).some(l => l.reimbursable);
   // 分層依卡片上的分層順序，未分層放最後
   const keys = (card.layers||[]).map(l => l.id).filter(id => p.layers[id] && Math.abs(p.layers[id].amt) >= 0.5);
   if (p.layers[''] && Math.abs(p.layers[''].amt) >= 0.5) keys.push('');
@@ -7714,7 +7946,7 @@ function ccovDetailHtml(card, p) {
   const layers = keys.length ? keys.map(k => {
     const o = p.layers[k], w = Math.round(Math.abs(o.amt) / maxAmt * 100);
     return `<div class="ccov-layer" style="--lc:${layerColor(k)}">
-        <div class="ccov-layer-top"><span><i></i>${escHtml(layerName(k))}${o.est >= 0.5 ? `<em>含預估 ${ccovNum(o.est)}</em>` : ''}</span><b class="ccov-num">${ccovNum(o.amt)}</b></div>
+        <div class="ccov-layer-top"><span><i></i>${escHtml(layerName(k))}${isBiz(k) ? '<em class="biz">🧾 出差</em>' : ''}${o.est >= 0.5 ? `<em>含預估 ${ccovNum(o.est)}</em>` : ''}</span><b class="ccov-num">${ccovNum(o.amt)}</b></div>
         <div class="ccov-layer-bar"><s style="width:${w}%"></s></div>
       </div>`;
   }).join('') : '<div class="ccov-empty">這一期沒有消費</div>';
@@ -7722,7 +7954,7 @@ function ccovDetailHtml(card, p) {
   const list = ccovShowAll ? p.items : p.items.slice(0, CCOV_LIST_LIMIT);
   const items = p.items.length ? list.map(it => `<div class="ccov-tx${it.est ? ' est' : ''}" ${it.txnId ? `onclick="openModal('editTxn','${it.txnId}')"` : ''}>
         <span class="ccov-tx-date ccov-num">${ccovMD(it.date)}</span>
-        <span class="ccov-tx-desc">${escHtml(it.desc || '（未填）')}${it.est ? `<em>預估・${it.est}</em>` : ''}</span>
+        <span class="ccov-tx-desc">${escHtml(it.desc || '（未填）')}${isBiz(it.layerId) ? '<em class="biz">出差</em>' : ''}${it.est ? `<em>預估・${it.est}</em>` : ''}</span>
         <span class="ccov-tx-amt ccov-num ${it.amt < 0 ? 'pos' : ''}">${it.amt < 0 ? '+' + ccovNum(-it.amt) : '−' + ccovNum(it.amt)}</span>
       </div>`).join('') : '<div class="ccov-empty">沒有交易</div>';
   const more = p.items.length > CCOV_LIST_LIMIT
@@ -7731,8 +7963,10 @@ function ccovDetailHtml(card, p) {
   const dueTxt = p.due ? ccovMD(p.due) + (p.key === 'prev' ? (() => { const d = ccovDaysTo(p.due); return d < 0 ? `（逾期 ${-d} 天）` : d === 0 ? '（今天）' : `（剩 ${d} 天）`; })() : '') : '未設定';
   return `<div class="ccov-detail">
       <div class="ccov-detail-h"><b>${NAME[p.key]}</b><span>${ccovMD(p.periodStart)} – ${ccovMD(p.periodEnd)}</span></div>
-      <div class="ccov-kpis">
-        <div><span>消費總額</span><b class="ccov-num">${ccovNum(p.total)}</b></div>
+      <div class="ccov-kpis${hasBiz ? ' six' : ''}">
+        <div><span>${hasBiz ? '帳單總額' : '消費總額'}</span><b class="ccov-num">${ccovNum(p.total)}</b></div>
+        ${hasBiz ? `<div><span>個人</span><b class="ccov-num">${ccovNum(p.personal)}</b></div>
+        <div class="biz"><span>🧾 出差</span><b class="ccov-num">${ccovNum(p.biz)}</b>${p.bizPending >= 1 ? `<small>待核銷 ${ccovNum(p.bizPending)}</small>` : ''}</div>` : ''}
         <div><span>已繳</span><b class="ccov-num ccov-tone-ok">${ccovNum(p.paid)}</b></div>
         <div><span>未繳</span><b class="ccov-num ${p.unpaid >= 1 ? 'ccov-tone-danger' : ''}">${ccovNum(p.unpaid)}</b></div>
         <div><span>繳款截止</span><b>${dueTxt}</b></div>
@@ -13731,11 +13965,12 @@ function setTxnPage(p) {
 function setThemeMode(mode) {
   manualTheme=mode; localStorage.setItem('mwallet_theme',mode); autoTheme();
   updateThemeCards();
-  const labels={auto:'🌗 已設定為自動模式',light:'☀️ 已設定為固定淺色',dark:'🌙 已設定為固定深色',oled:'⬛ 已設定為 OLED 純黑',luxury:'✨ 已設定為奢華主題'};
+  const labels={auto:'🌗 已設定為自動模式',light:'☀️ 已設定為固定淺色',dark:'🌙 已設定為固定深色',oled:'⬛ 已設定為 OLED 純黑',luxury:'✨ 已設定為奢華主題',
+    hud:'🛰️ 已設定為 HUD 主題',cyber:'⚡ 已設定為賽博龐克主題',glass:'💠 已設定為玻璃面板主題'};
   toast(labels[mode]||'主題已更新','success');
 }
 function updateThemeCards() {
-  ['auto','light','dark','oled','luxury'].forEach(m=>{
+  ['auto','light','dark','oled','luxury','hud','cyber','glass'].forEach(m=>{
     const el=document.getElementById('tcard-'+m);
     if(el) el.classList.toggle('active', manualTheme===m);
   });
