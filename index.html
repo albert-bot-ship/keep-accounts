@@ -236,6 +236,157 @@
   .tf-ml>b{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums;flex-shrink:0}
   @media(max-width:480px){.tf-lyr{padding:8px 6px}.tf-chip.big{font-size:13px;padding:4px 7px;gap:4px}.tf-route{gap:6px}}
   .tf-acc:not(.to) .tf-ml,.tf-lyr:not(.to) .tf-ml{justify-content:flex-start}
+
+/* ══════════════════════════════════════════════════════════════
+   信用卡帳單三期總覽（上期／本期／下期）— 信用卡頁頂部
+   顏色全用主題變數，深色／淺色／奢華主題自動套用
+   ══════════════════════════════════════════════════════════════ */
+#ccStats.ccov-host{margin-bottom:20px}
+.ccov{position:relative;overflow:hidden;border-radius:var(--r-lg);padding:14px 16px 12px;
+  background:var(--glass-bg,var(--bg-card));border:1px solid var(--glass-border,var(--bdr-subtle));
+  box-shadow:var(--glass-shadow,var(--sha-md));backdrop-filter:saturate(1.8) blur(16px);-webkit-backdrop-filter:saturate(1.8) blur(16px)}
+.ccov::before{content:'';position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(80% 60% at 0% 0%,color-mix(in srgb,var(--m-blue) 14%,transparent),transparent 60%),
+             radial-gradient(60% 50% at 100% 100%,color-mix(in srgb,var(--m-violet) 10%,transparent),transparent 60%)}
+.ccov > *{position:relative}
+.ccov-num{font-family:'Rajdhani',var(--ff-display),sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+
+/* 標題列（點擊收合／展開） */
+.ccov-head{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+.ccov-title{display:flex;align-items:baseline;gap:10px;min-width:0}
+.ccov-title-zh{font-size:15px;font-weight:700;color:var(--tx-primary);letter-spacing:1px;white-space:nowrap}
+.ccov-title-en{font-family:var(--ff-display);font-size:10px;letter-spacing:3px;color:var(--tx-blue);white-space:nowrap}
+.ccov-chev{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  border:1px solid var(--bdr-normal);color:var(--tx-secondary);font-size:12px;transition:transform .35s cubic-bezier(.32,.72,0,1)}
+.ccov-chev.open{transform:rotate(180deg)}
+.ccov-stripe{height:2px;margin:10px 0 12px;border-radius:2px;opacity:.85;
+  background:linear-gradient(90deg,transparent,var(--m-blue) 20%,var(--m-violet) 50%,var(--m-red) 80%,transparent);
+  background-size:200% 100%;animation:mStripeFlow 3s linear infinite}
+
+/* 收合：簡要內容 */
+.ccov-mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.ccov-pill{display:flex;align-items:center;gap:6px;min-width:0;padding:7px 9px;border-radius:10px;
+  background:var(--bg-secondary);border:1px solid var(--bdr-subtle)}
+.ccov-pill i{width:6px;height:6px;border-radius:50%;flex-shrink:0;background:var(--tx-muted)}
+.ccov-pill span{font-size:11px;color:var(--tx-secondary);flex-shrink:0}
+.ccov-pill b{font-size:15px;font-weight:700;color:var(--tx-primary);margin-left:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ccov-pill em{font-style:normal;font-size:10px;color:var(--tx-red);flex-shrink:0}
+.ccov-pill.ccov-prev i{background:var(--tx-red)}
+.ccov-pill.ccov-cur{border-color:color-mix(in srgb,var(--tx-blue) 45%,transparent);background:color-mix(in srgb,var(--tx-blue) 10%,var(--bg-secondary))}
+.ccov-pill.ccov-cur i{background:var(--tx-blue);box-shadow:0 0 6px var(--tx-blue)}
+.ccov-alert{display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px;margin-top:8px;padding:7px 10px;border-radius:9px;font-size:12px;
+  color:var(--tx-primary);background:color-mix(in srgb,var(--warn) 10%,transparent);border:1px solid color-mix(in srgb,var(--warn) 35%,transparent)}
+.ccov-alert b{font-size:14px;color:var(--tx-red)}
+.ccov-alert.hot{background:color-mix(in srgb,var(--err) 12%,transparent);border-color:color-mix(in srgb,var(--err) 45%,transparent)}
+.ccov-alert.ok{color:var(--tx-green);background:color-mix(in srgb,var(--ok) 10%,transparent);border-color:color-mix(in srgb,var(--ok) 35%,transparent)}
+.ccov-more{margin-left:auto;font-size:11px;color:var(--tx-secondary)}
+.ccov-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;background:var(--cc,var(--m-blue));box-shadow:0 0 6px color-mix(in srgb,var(--cc,var(--m-blue)) 70%,transparent)}
+
+/* 頂部三期合計：時間軸 */
+.ccov-rail-wrap{position:relative}
+.ccov-rail{position:absolute;left:16.6%;right:16.6%;top:6px;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,var(--tx-muted),var(--tx-blue) 50%,var(--tx-muted))}
+.ccov-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ccov-tile{position:relative;padding:0 0 2px;text-align:center;min-width:0}
+.ccov-node{display:flex;justify-content:center;height:14px;margin-bottom:8px}
+.ccov-node i{width:10px;height:10px;margin-top:2px;border-radius:50%;background:var(--bg-card);border:2px solid var(--tx-muted)}
+.ccov-tile.ccov-cur .ccov-node i{width:14px;height:14px;margin-top:0;border-color:var(--tx-blue);background:var(--tx-blue);
+  box-shadow:0 0 0 4px color-mix(in srgb,var(--tx-blue) 22%,transparent),0 0 12px var(--tx-blue);animation:ccovPulse 2.2s ease-in-out infinite}
+@keyframes ccovPulse{0%,100%{box-shadow:0 0 0 3px color-mix(in srgb,var(--tx-blue) 25%,transparent),0 0 10px var(--tx-blue)}
+  50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--tx-blue) 0%,transparent),0 0 16px var(--tx-blue)}}
+.ccov-tile-lbl{font-size:12px;font-weight:700;color:var(--tx-primary);letter-spacing:1px}
+.ccov-tile-lbl small{display:block;font-size:10px;font-weight:400;color:var(--tx-muted);letter-spacing:.5px;margin-top:1px}
+.ccov-tile-amt{font-size:clamp(19px,5.6vw,26px);font-weight:700;line-height:1.15;margin-top:4px;color:var(--tx-primary);white-space:nowrap}
+.ccov-tile.ccov-cur .ccov-tile-amt{color:var(--tx-blue);text-shadow:0 0 14px color-mix(in srgb,var(--tx-blue) 45%,transparent)}
+.ccov-tile-l2{font-size:11px;color:var(--tx-secondary);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ccov-tile-l3{font-size:10px;color:var(--tx-muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* 上期繳款進度 */
+.ccov-prog{margin:12px 0 4px}
+.ccov-prog-bar{height:6px;border-radius:3px;overflow:hidden;background:color-mix(in srgb,var(--err) 35%,var(--bg-secondary))}
+.ccov-prog-bar s{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,var(--ok),var(--tx-green));transition:width .8s ease}
+.ccov-prog-lbl{display:flex;justify-content:space-between;gap:8px;font-size:10px;color:var(--tx-muted);margin-top:4px}
+
+/* 每張卡 */
+.ccov-cards{margin-top:12px;display:flex;flex-direction:column;gap:10px}
+.ccov-card{padding:10px 10px 10px 12px;border-radius:12px;background:color-mix(in srgb,var(--cc) 7%,var(--bg-secondary));
+  border:1px solid color-mix(in srgb,var(--cc) 28%,transparent);box-shadow:inset 3px 0 0 var(--cc)}
+.ccov-card-head{display:flex;align-items:center;gap:8px;margin-bottom:8px;min-width:0}
+.ccov-card-name{font-size:13px;font-weight:700;color:var(--tx-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ccov-card-meta{margin-left:auto;font-size:10px;color:var(--tx-muted);white-space:nowrap;flex-shrink:0}
+.ccov-cells{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.ccov-cell{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0;padding:8px 8px 7px;border-radius:9px;cursor:pointer;
+  font:inherit;text-align:left;color:inherit;background:var(--bg-card);border:1px solid var(--bdr-subtle);
+  -webkit-tap-highlight-color:transparent;transition:border-color .15s ease,transform .12s ease,box-shadow .2s ease}
+.ccov-cell:active{transform:scale(.97)}
+.ccov-cell.ccov-cur{border-color:color-mix(in srgb,var(--tx-blue) 35%,transparent)}
+.ccov-cell.on{border-color:var(--cc);box-shadow:0 0 0 2px color-mix(in srgb,var(--cc) 35%,transparent),0 0 14px color-mix(in srgb,var(--cc) 30%,transparent)}
+.ccov-cell-lbl{font-size:11px;font-weight:700;color:var(--tx-secondary);line-height:1.2;max-width:100%}
+.ccov-cell-lbl small{display:block;font-size:10px;font-weight:400;color:var(--tx-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ccov-cell.ccov-cur .ccov-cell-lbl{color:var(--tx-blue)}
+.ccov-cell-amt{font-size:18px;font-weight:700;line-height:1.1;color:var(--tx-primary);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.ccov-chip{font-size:10px;line-height:16px;padding:0 6px;border-radius:999px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;
+  color:var(--tx-secondary);background:color-mix(in srgb,var(--tx-muted) 16%,transparent)}
+.ccov-chip.ccov-tone-ok{color:var(--tx-green);background:color-mix(in srgb,var(--ok) 15%,transparent)}
+.ccov-chip.ccov-tone-warn{color:var(--warn);background:color-mix(in srgb,var(--warn) 16%,transparent)}
+.ccov-chip.ccov-tone-danger{color:var(--err);background:color-mix(in srgb,var(--err) 15%,transparent);animation:dueBadgeBlink 2s ease-in-out infinite}
+.ccov-chip.ccov-tone-info{color:var(--tx-blue);background:color-mix(in srgb,var(--tx-blue) 15%,transparent)}
+.ccov-tone-ok{color:var(--tx-green)} .ccov-tone-danger{color:var(--tx-red)}
+
+/* 展開格明細 */
+.ccov-detail{margin-top:8px;padding:10px 12px;border-radius:10px;background:var(--bg-card);
+  border:1px solid color-mix(in srgb,var(--cc) 40%,transparent);animation:ccovIn .28s cubic-bezier(.32,.72,0,1)}
+@keyframes ccovIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.ccov-detail-h{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}
+.ccov-detail-h b{font-size:13px;color:var(--tx-primary)}
+.ccov-detail-h span{font-size:11px;color:var(--tx-secondary)}
+.ccov-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.ccov-kpis div{padding:6px 8px;border-radius:8px;background:var(--bg-secondary);min-width:0}
+.ccov-kpis span{display:block;font-size:10px;color:var(--tx-muted)}
+.ccov-kpis b{display:block;font-size:14px;font-weight:700;color:var(--tx-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ccov-kpis div:last-child b{font-size:12px;font-family:inherit}
+.ccov-sec{display:flex;align-items:baseline;gap:6px;margin:12px 0 6px;font-size:11px;font-weight:700;letter-spacing:1px;color:var(--tx-secondary)}
+.ccov-sec small{font-weight:400;color:var(--tx-muted);letter-spacing:0}
+.ccov-layer{margin-bottom:7px}
+.ccov-layer-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--tx-primary)}
+.ccov-layer-top span{display:flex;align-items:center;gap:6px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ccov-layer-top i{width:8px;height:8px;border-radius:50%;flex-shrink:0;background:var(--lc)}
+.ccov-layer-top em{font-style:normal;font-size:10px;color:var(--tx-blue)}
+.ccov-layer-top b{font-size:14px;font-weight:700;flex-shrink:0}
+.ccov-layer-bar{height:4px;margin-top:3px;border-radius:2px;background:var(--bg-secondary);overflow:hidden}
+.ccov-layer-bar s{display:block;height:100%;border-radius:2px;background:var(--lc);box-shadow:0 0 6px var(--lc)}
+.ccov-txs{border-radius:8px;overflow:hidden;border:1px solid var(--bdr-subtle)}
+.ccov-tx{display:flex;align-items:center;gap:8px;padding:7px 9px;font-size:12px;border-bottom:1px solid var(--bdr-subtle);cursor:pointer}
+.ccov-tx:last-child{border-bottom:none}
+.ccov-tx:active{background:var(--bg-secondary)}
+.ccov-tx.est{cursor:default;background:repeating-linear-gradient(135deg,transparent 0 6px,color-mix(in srgb,var(--tx-blue) 5%,transparent) 6px 12px)}
+.ccov-tx-date{flex-shrink:0;width:36px;font-size:13px;color:var(--tx-secondary)}
+.ccov-tx-desc{flex:1;min-width:0;color:var(--tx-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ccov-tx-desc em{font-style:normal;font-size:10px;margin-left:6px;padding:0 5px;border-radius:4px;color:var(--tx-blue);border:1px dashed color-mix(in srgb,var(--tx-blue) 55%,transparent)}
+.ccov-tx-amt{flex-shrink:0;font-size:14px;font-weight:700;color:var(--tx-red)}
+.ccov-tx-amt.pos{color:var(--tx-green)}
+.ccov-tx.est .ccov-tx-amt{color:var(--tx-secondary)}
+.ccov-more-btn{display:block;width:100%;margin-top:6px;padding:6px;border-radius:8px;border:1px solid var(--bdr-subtle);
+  background:transparent;color:var(--tx-blue);font-size:12px;cursor:pointer;font-family:inherit}
+.ccov-empty{font-size:12px;color:var(--tx-muted);padding:6px 2px}
+
+/* 底部合計 */
+.ccov-foot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px;padding-top:10px;
+  border-top:1px solid var(--bdr-normal);text-align:center}
+.ccov-foot span{display:block;font-size:10px;color:var(--tx-muted);letter-spacing:1px}
+.ccov-foot b{font-size:17px;font-weight:700;color:var(--tx-primary)}
+.ccov-foot div:nth-child(2) b{color:var(--tx-blue)}
+
+@media (max-width:420px){
+  .ccov{padding:12px 12px 10px}
+  .ccov-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ccov-cell{padding:7px 6px 6px}
+  .ccov-cell-amt{font-size:16px}
+  .ccov-card{padding:9px 8px 9px 10px}
+  .ccov-pill{padding:6px 7px;gap:4px}
+  .ccov-pill b{font-size:14px}
+}
+body.anim-none .ccov-tile.ccov-cur .ccov-node i, body.anim-none .ccov-stripe, body.anim-none .ccov-chip{animation:none !important}
   </style>
   <link rel="icon" type="image/png" href="icon.png?v=2"><!-- 換圖時把 v=2 加 1，Safari 才會抓新圖 -->
   <link rel="apple-touch-icon" href="icon.png?v=2"><!-- 換圖時把 v=2 加 1，iPhone 才會抓新圖 -->
@@ -448,7 +599,7 @@
         <button class="btn btn-primary" onclick="openModal('addCard')">＋ 新增信用卡</button>
       </div>
       <div id="cardQuickNav" style="margin-bottom:4px"></div>
-      <div class="stats-grid" id="ccStats"></div>
+      <div class="ccov-host" id="ccStats"></div>
       <div class="cards-grid" id="cardsGrid"></div>
     </section>
 
@@ -7304,16 +7455,300 @@ function reconcileReimbursement(cardId) {
   saveDB(); renderCards(); renderTxns(); toast('已核銷 NT$'+total.toLocaleString('zh-TW'),'success');
 }
 
+// ════════════════════════════════════════════════════════════════
+// 信用卡帳單三期總覽（上期／本期／下期）— 取代信用卡頁頂部統計卡
+// 期別：沿用 cardPrevBillingPeriod / cardBillingPeriod / cardNextBillingPeriod
+// 消費總額 = 消費 + 手續費 − 折抵／回饋／退款（與帳務明細「應繳」同算法）
+// 已繳：沿用 cardPeriodSummary（指定繳哪一期；未指定算在繳款日所在期的前一期）
+// 預估：尚未記帳的分期月份、尚未扣款的訂閱，只加進本期／下期，標示「預估」
+// ════════════════════════════════════════════════════════════════
+let ccovSel = null;        // 目前展開的格子：'卡片id|prev|cur|next'
+let ccovShowAll = false;   // 展開格的交易清單是否顯示全部
+const CCOV_COLLAPSE_KEY = 'mwallet_ccov_collapsed';
+const CCOV_LIST_LIMIT = 6;
+function ccovIsCollapsed() { try { return localStorage.getItem(CCOV_COLLAPSE_KEY) === '1'; } catch (e) { return false; } }
+function toggleCCOverview() {
+  try { localStorage.setItem(CCOV_COLLAPSE_KEY, ccovIsCollapsed() ? '0' : '1'); } catch (e) {}
+  renderCCPeriodOverview();
+}
+function selectCCOvCell(cardId, key) {
+  const k = cardId + '|' + key;
+  ccovSel = ccovSel === k ? null : k;
+  ccovShowAll = false;
+  renderCCPeriodOverview();
+}
+function ccovToggleAll() { ccovShowAll = !ccovShowAll; renderCCPeriodOverview(); }
+
+function ccovYmd(d) { return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
+// 日期加 n 個月（月底不足時取月底，例如 1/31 + 1 個月 = 2/28）
+function ccovAddMonths(ymd, n) {
+  const [y, m, d] = ymd.split('-').map(Number);
+  const last = new Date(y, m - 1 + n + 1, 0).getDate();
+  return ccovYmd(new Date(y, m - 1 + n, Math.min(d, last)));
+}
+function ccovAddYM(ym, n) { const [y, m] = ym.split('-').map(Number); const d = new Date(y, m - 1 + n, 1); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0'); }
+// 該期繳款截止日：期別結束日之後第一個「繳款截止日（幾號）」，月份天數不足時取月底（與 cardBillStatus 相同）
+function ccovDueDate(card, periodEnd) {
+  if (!card.dueDay) return null;
+  const [y, m, d] = periodEnd.split('-').map(Number);
+  const mk = (yy, mm) => new Date(yy, mm, Math.min(card.dueDay, new Date(yy, mm+1, 0).getDate()));
+  let dt = mk(y, m-1);
+  if (dt <= new Date(y, m-1, d)) dt = mk(y, m);
+  return ccovYmd(dt);
+}
+function ccovDaysTo(ymd) {
+  const n = new Date(); const t0 = new Date(n.getFullYear(), n.getMonth(), n.getDate());
+  return Math.round((new Date(ymd + 'T00:00:00') - t0) / 86400000);
+}
+function ccovMD(ymd) { return ymd ? (+ymd.slice(5,7)) + '/' + (+ymd.slice(8)) : ''; }
+function ccovNum(n) { const r = Math.round(n); return (r < 0 ? '−' : '') + Math.abs(r).toLocaleString('zh-TW'); }
+
+// 計算單張卡三期資料
+function ccovCardData(card) {
+  const cc = card.billingDay ? card : { ...card, billingDay: 1 };
+  const prev = cardPrevBillingPeriod(cc), cur = cardBillingPeriod(cc), next = cardNextBillingPeriod(cc);
+  if (!prev || !cur || !next) return null;
+  const P = { prev: { ...prev }, cur: { ...cur }, next: { ...next } };
+  Object.values(P).forEach(p => { p.total = 0; p.est = 0; p.layers = {}; p.items = []; p.paid = 0; });
+  const order = ['next', 'cur', 'prev']; // 交界日重疊時算在較新的一期（與帳務明細一致）
+  const findP = date => { for (const k of order) if (date >= P[k].periodStart && date <= P[k].periodEnd) return k; return null; };
+  const hasLayer = id => !!id && (card.layers||[]).some(l => l.id === id);
+  const addLayer = (p, layerId, amt, est) => {
+    const k = hasLayer(layerId) ? layerId : '';
+    const o = p.layers[k] || (p.layers[k] = { amt: 0, est: 0 });
+    o.amt += amt; if (est) o.est += amt;
+  };
+
+  // 實際交易（不含繳款）
+  DB.transactions.forEach(t => {
+    if (t.sourceType !== 'card' || t.sourceId !== card.id || t.isPayment) return;
+    const k = findP(t.date); if (!k) return;
+    const p = P[k];
+    const amt = t.amount < 0 ? Math.abs(t.amount) + txnFee(t) : -t.amount;
+    p.total += amt;
+    if (t.amount < 0 && Array.isArray(t.layerAmounts) && t.layerAmounts.length) {
+      let used = 0;
+      t.layerAmounts.forEach(la => { const a = Math.abs(+la.amount || 0); used += a; addLayer(p, la.layerId, a); });
+      if (Math.abs(amt - used) >= 0.5) addLayer(p, t.layerId || '', amt - used);
+    } else addLayer(p, t.layerId || '', amt);
+    p.items.push({ date: t.date, desc: t.desc || '', amt, txnId: t.id, layerId: t.layerId || '' });
+  });
+
+  // 預估只放本期／下期；日期早於本期的待記帳項目也算進本期
+  const projTarget = date => { const k = findP(date); if (k === 'cur' || k === 'next') return k; if (date < P.cur.periodStart) return 'cur'; return null; };
+  const addEst = (pk, date, desc, a, layerId, tag) => {
+    const p = P[pk];
+    p.total += a; p.est += a; addLayer(p, layerId, a, true);
+    p.items.push({ date, desc, amt: a, est: tag, layerId: layerId || '' });
+  };
+
+  // 分期：尚未記帳的月份（已記帳的分期已在實際交易內，不重複計算）
+  (DB.installments||[]).forEach(inst => {
+    if (inst.sourceType !== 'card' || inst.sourceId !== card.id) return;
+    const paidMonths = inst.paidMonths || [];
+    const paid = paidMonths.length;
+    if (paid >= inst.months || inst.startYM === 'TBD') return;
+    let ym = nowYM();
+    if (paidMonths.includes(ym)) ym = ccovAddYM(ym, 1);
+    if (inst.startYM && inst.startYM > ym) ym = inst.startYM;
+    const day = String(Math.min(inst.day || 1, 28)).padStart(2, '0');
+    for (let k = 0; paid + 1 + k <= inst.months && k < 4; k++) {
+      const date = ccovAddYM(ym, k) + '-' + day;
+      if (date > P.next.periodEnd) break;
+      const pk = projTarget(date); if (!pk) continue;
+      const n = paid + 1 + k;
+      const layerId = inst.boundCardId === card.id ? (inst.boundLayerId || '') : '';
+      addEst(pk, date, (inst.desc || '分期') + '（分期 ' + n + '/' + inst.months + '）', instPeriodAmt(inst, n), layerId, '分期');
+    }
+  });
+
+  // 訂閱：尚未到扣款日的扣款（到期當天起由系統自動記帳，已在實際交易內）
+  const todayStr = today();
+  (DB.subscriptions||[]).forEach(sub => {
+    if (!sub.nextDate || sub.srcId !== 'card_' + card.id) return;
+    const step = sub.cycle === 'year' ? 12 : 1;
+    for (let k = 0; k < 24; k++) {
+      const date = ccovAddMonths(sub.nextDate, k * step);
+      if (date > P.next.periodEnd) break;
+      if (date <= todayStr) continue;
+      const pk = projTarget(date); if (!pk) continue;
+      addEst(pk, date, (sub.name || '訂閱') + '（訂閱）', (+sub.amount || 0) + (+sub.fee || 0), sub.layerId || '', '訂閱');
+    }
+  });
+
+  // 已繳：沿用 cardPeriodSummary（index 0 = 本期、1 = 上一期）
+  const sum = cardPeriodSummary(card.id, 2);
+  if (sum[0] && sum[0].periodEnd === P.cur.periodEnd) P.cur.paid = sum[0].paid;
+  if (sum[1] && sum[1].periodEnd === P.prev.periodEnd) P.prev.paid = sum[1].paid;
+
+  Object.entries(P).forEach(([k, p]) => {
+    p.key = k;
+    p.total = Math.round(p.total); p.est = Math.round(p.est); p.paid = Math.round(p.paid);
+    p.unpaid = Math.max(0, p.total - p.paid);
+    p.due = ccovDueDate(card, p.periodEnd);
+    p.items.sort((a, b) => b.date.localeCompare(a.date));
+  });
+  return { card, P };
+}
+
+// 每格的狀態文字與色調（ok 綠｜warn 橘｜danger 紅｜info 藍｜mute 灰）
+function ccovStatus(p) {
+  if (p.key === 'prev') {
+    if (p.total <= 0 && p.paid <= 0) return { t: '無應繳', c: 'mute' };
+    if (p.unpaid < 1) return { t: '已繳清', c: 'ok' };
+    const d = p.due ? ccovDaysTo(p.due) : null;
+    if (d !== null && d < 0) return { t: '逾期 ' + ccovNum(p.unpaid), c: 'danger' };
+    return { t: '未繳 ' + ccovNum(p.unpaid), c: d !== null && d <= 5 ? 'danger' : 'warn' };
+  }
+  if (p.key === 'cur') {
+    if (p.paid > 0 && p.unpaid < 1 && p.total > 0) return { t: '已預繳', c: 'ok' };
+    const d = ccovDaysTo(p.periodEnd);
+    return { t: d <= 0 ? '今日結帳' : d + ' 天後結帳', c: 'info' };
+  }
+  if (p.total <= 0) return { t: '尚無消費', c: 'mute' };
+  return { t: p.est > 0 ? (p.est >= p.total ? '全為預估' : '含預估 ' + ccovNum(p.est)) : '已刷', c: 'mute' };
+}
+
+function renderCCPeriodOverview() {
+  const el = document.getElementById('ccStats'); if (!el) return;
+  const cards = DB.creditCards || [];
+  if (!cards.length) { el.innerHTML = ''; return; }
+  const data = cards.map(ccovCardData).filter(Boolean);
+  if (!data.length) { el.innerHTML = ''; return; }
+  const collapsed = ccovIsCollapsed();
+  const NAME = { prev: '上期', cur: '本期', next: '下期' };
+  const SUB  = { prev: '已出帳', cur: '累積中', next: '預排' };
+
+  // 全部卡片合計
+  const T = { prev: { total:0, paid:0, unpaid:0, est:0 }, cur: { total:0, paid:0, unpaid:0, est:0 }, next: { total:0, paid:0, unpaid:0, est:0 } };
+  data.forEach(({ P }) => ['prev','cur','next'].forEach(k => { T[k].total += P[k].total; T[k].paid += P[k].paid; T[k].unpaid += P[k].unpaid; T[k].est += P[k].est; }));
+  // 上期最近的未繳截止日、本期最近的結帳日
+  const prevUnpaid = data.filter(d => d.P.prev.unpaid >= 1).sort((a, b) => (a.P.prev.due||'9999').localeCompare(b.P.prev.due||'9999'));
+  const nearestDue = prevUnpaid[0]?.P.prev.due || null;
+  const nearestBill = data.map(d => d.P.cur.periodEnd).sort()[0];
+  const billDays = ccovDaysTo(nearestBill);
+  const prevBase = T.prev.paid + T.prev.unpaid;
+  const paidPct = prevBase > 0 ? Math.min(100, Math.round(T.prev.paid / prevBase * 100)) : 100;
+
+  const head = `<div class="ccov-head" onclick="toggleCCOverview()" role="button" tabindex="0" aria-expanded="${!collapsed}">
+      <div class="ccov-title"><span class="ccov-title-zh">帳單三期總覽</span><span class="ccov-title-en">BILLING TIMELINE</span></div>
+      <span class="ccov-chev${collapsed ? '' : ' open'}">▾</span>
+    </div>
+    <div class="ccov-stripe"></div>`;
+
+  // ── 收合時的簡要內容 ──
+  if (collapsed) {
+    const pill = k => `<div class="ccov-pill ccov-${k}"><i></i><span>${NAME[k]}</span><b class="ccov-num">${ccovNum(k === 'prev' ? T.prev.unpaid : T[k].total)}</b>${k === 'prev' ? '<em>未繳</em>' : ''}</div>`;
+    let alert;
+    if (prevUnpaid.length) {
+      const d = prevUnpaid[0], days = d.P.prev.due ? ccovDaysTo(d.P.prev.due) : null;
+      const when = days === null ? '' : days < 0 ? `・逾期 ${-days} 天` : days === 0 ? '・今日截止' : `・${ccovMD(d.P.prev.due)} 截止（剩 ${days} 天）`;
+      alert = `<div class="ccov-alert ${days !== null && days <= 5 ? 'hot' : ''}"><span class="ccov-dot" style="--cc:${d.card.color||'#0057B8'}"></span>${escHtml(d.card.name)} 上期未繳 <b class="ccov-num">NT$${ccovNum(d.P.prev.unpaid)}</b>${when}${prevUnpaid.length > 1 ? `<span class="ccov-more">另 ${prevUnpaid.length - 1} 張</span>` : ''}</div>`;
+    } else {
+      alert = `<div class="ccov-alert ok">✓ 上期帳單全部繳清・最近結帳 ${billDays <= 0 ? '今天' : billDays + ' 天後'}</div>`;
+    }
+    el.innerHTML = `<div class="ccov collapsed">${head}<div class="ccov-mini">${pill('prev')}${pill('cur')}${pill('next')}</div>${alert}</div>`;
+    return;
+  }
+
+  // ── 展開：頂部三期合計 ──
+  const tile = k => {
+    const t = T[k];
+    let l2, l3;
+    if (k === 'prev') {
+      l2 = t.unpaid >= 1 ? `<span class="ccov-tone-danger">未繳 ${ccovNum(t.unpaid)}</span>` : (t.total > 0 ? '<span class="ccov-tone-ok">全部繳清</span>' : '<span>無應繳</span>');
+      l3 = nearestDue ? `最近截止 ${ccovMD(nearestDue)}` : '　';
+    } else if (k === 'cur') {
+      l2 = `<span>${billDays <= 0 ? '今日結帳' : '最近結帳 ' + billDays + ' 天'}</span>`;
+      l3 = t.est > 0 ? `含預估 ${ccovNum(t.est)}` : '　';
+    } else {
+      l2 = `<span>${t.est > 0 ? '含預估 ' + ccovNum(t.est) : '已刷未出帳'}</span>`;
+      l3 = '　';
+    }
+    return `<div class="ccov-tile ccov-${k}">
+        <div class="ccov-node"><i></i></div>
+        <div class="ccov-tile-lbl">${NAME[k]}<small>${SUB[k]}</small></div>
+        <div class="ccov-tile-amt ccov-num">${ccovNum(t.total)}</div>
+        <div class="ccov-tile-l2">${l2}</div>
+        <div class="ccov-tile-l3">${l3}</div>
+      </div>`;
+  };
+  const summary = `<div class="ccov-rail-wrap"><div class="ccov-rail"></div><div class="ccov-tiles">${tile('prev')}${tile('cur')}${tile('next')}</div></div>
+    <div class="ccov-prog"><div class="ccov-prog-bar"><s style="width:${paidPct}%"></s></div>
+      <div class="ccov-prog-lbl"><span>上期繳款進度</span><span class="ccov-num">${paidPct}%・已繳 ${ccovNum(T.prev.paid)} / ${ccovNum(prevBase)}</span></div></div>`;
+
+  // ── 每張卡一列 ──
+  const rows = data.map(({ card, P }) => {
+    const color = card.color || '#0057B8';
+    const cells = ['prev','cur','next'].map(k => {
+      const p = P[k], st = ccovStatus(p), on = ccovSel === card.id + '|' + k;
+      return `<button type="button" class="ccov-cell ccov-${k}${on ? ' on' : ''}" onclick="selectCCOvCell('${card.id}','${k}')" aria-expanded="${on}">
+          <span class="ccov-cell-lbl">${NAME[k]}<small>${ccovMD(p.periodStart)}–${ccovMD(p.periodEnd)}</small></span>
+          <span class="ccov-cell-amt ccov-num">${ccovNum(p.total)}</span>
+          <span class="ccov-chip ccov-tone-${st.c}">${st.t}</span>
+        </button>`;
+    }).join('');
+    const selKey = ccovSel && ccovSel.startsWith(card.id + '|') ? ccovSel.split('|')[1] : null;
+    const meta = [card.billingDay ? `結帳 ${card.billingDay} 號` : '', card.dueDay ? `繳款 ${card.dueDay} 號` : ''].filter(Boolean).join('・');
+    return `<div class="ccov-card" style="--cc:${color}">
+        <div class="ccov-card-head"><span class="ccov-dot"></span><span class="ccov-card-name">${escHtml(card.name)}</span><span class="ccov-card-meta">${meta}</span></div>
+        <div class="ccov-cells">${cells}</div>
+        ${selKey ? ccovDetailHtml(card, P[selKey]) : ''}
+      </div>`;
+  }).join('');
+
+  const foot = `<div class="ccov-foot">${['prev','cur','next'].map(k => `<div><span>${NAME[k]}合計</span><b class="ccov-num">${ccovNum(T[k].total)}</b></div>`).join('')}</div>`;
+
+  el.innerHTML = `<div class="ccov">${head}${summary}<div class="ccov-cards">${rows}</div>${foot}</div>`;
+}
+
+// 展開格：該期的消費／已繳／未繳／截止、分層明細、交易清單
+function ccovDetailHtml(card, p) {
+  const NAME = { prev: '上期', cur: '本期', next: '下期' };
+  const layerName = id => { const l = (card.layers||[]).find(x => x.id === id); return l ? l.label : '未分層'; };
+  const layerColor = id => { const l = (card.layers||[]).find(x => x.id === id); return l?.color || 'var(--tx-muted)'; };
+  // 分層依卡片上的分層順序，未分層放最後
+  const keys = (card.layers||[]).map(l => l.id).filter(id => p.layers[id] && Math.abs(p.layers[id].amt) >= 0.5);
+  if (p.layers[''] && Math.abs(p.layers[''].amt) >= 0.5) keys.push('');
+  const maxAmt = Math.max(1, ...keys.map(k => Math.abs(p.layers[k].amt)));
+  const layers = keys.length ? keys.map(k => {
+    const o = p.layers[k], w = Math.round(Math.abs(o.amt) / maxAmt * 100);
+    return `<div class="ccov-layer" style="--lc:${layerColor(k)}">
+        <div class="ccov-layer-top"><span><i></i>${escHtml(layerName(k))}${o.est >= 0.5 ? `<em>含預估 ${ccovNum(o.est)}</em>` : ''}</span><b class="ccov-num">${ccovNum(o.amt)}</b></div>
+        <div class="ccov-layer-bar"><s style="width:${w}%"></s></div>
+      </div>`;
+  }).join('') : '<div class="ccov-empty">這一期沒有消費</div>';
+
+  const list = ccovShowAll ? p.items : p.items.slice(0, CCOV_LIST_LIMIT);
+  const items = p.items.length ? list.map(it => `<div class="ccov-tx${it.est ? ' est' : ''}" ${it.txnId ? `onclick="openModal('editTxn','${it.txnId}')"` : ''}>
+        <span class="ccov-tx-date ccov-num">${ccovMD(it.date)}</span>
+        <span class="ccov-tx-desc">${escHtml(it.desc || '（未填）')}${it.est ? `<em>預估・${it.est}</em>` : ''}</span>
+        <span class="ccov-tx-amt ccov-num ${it.amt < 0 ? 'pos' : ''}">${it.amt < 0 ? '+' + ccovNum(-it.amt) : '−' + ccovNum(it.amt)}</span>
+      </div>`).join('') : '<div class="ccov-empty">沒有交易</div>';
+  const more = p.items.length > CCOV_LIST_LIMIT
+    ? `<button type="button" class="ccov-more-btn" onclick="ccovToggleAll()">${ccovShowAll ? '收起 ▴' : `顯示全部 ${p.items.length} 筆 ▾`}</button>` : '';
+
+  const dueTxt = p.due ? ccovMD(p.due) + (p.key === 'prev' ? (() => { const d = ccovDaysTo(p.due); return d < 0 ? `（逾期 ${-d} 天）` : d === 0 ? '（今天）' : `（剩 ${d} 天）`; })() : '') : '未設定';
+  return `<div class="ccov-detail">
+      <div class="ccov-detail-h"><b>${NAME[p.key]}</b><span>${ccovMD(p.periodStart)} – ${ccovMD(p.periodEnd)}</span></div>
+      <div class="ccov-kpis">
+        <div><span>消費總額</span><b class="ccov-num">${ccovNum(p.total)}</b></div>
+        <div><span>已繳</span><b class="ccov-num ccov-tone-ok">${ccovNum(p.paid)}</b></div>
+        <div><span>未繳</span><b class="ccov-num ${p.unpaid >= 1 ? 'ccov-tone-danger' : ''}">${ccovNum(p.unpaid)}</b></div>
+        <div><span>繳款截止</span><b>${dueTxt}</b></div>
+      </div>
+      <div class="ccov-sec">分層明細</div>${layers}
+      <div class="ccov-sec">交易清單<small>${p.items.length} 筆</small></div><div class="ccov-txs">${items}</div>${more}
+    </div>`;
+}
+
 function renderCards() {
   const monthSpend = Math.abs(thisMonthCCSpend());
   const totalDebt  = DB.creditCards.reduce((s,c)=>{const b=cardBalance(c.id);return s+(b<0?Math.abs(b):0);},0);
   const totalCashback = DB.creditCards.reduce((s,c)=>s+cardMonthlyCashback(c),0);
 
-  document.getElementById('ccStats').innerHTML =
-    statCard('本月信用卡總消費',fmt(-monthSpend),monthSpend>0?'danger':'','本月所有卡片','📊') +
-    statCard('未償還總額',fmt(-totalDebt),totalDebt>0?'danger':'success','全卡片累積負債','💳') +
-    statCard('本月現金回饋',fmt(-totalCashback),'success','所有卡片回饋合計','🎁') +
-    statCard('持卡數量',DB.creditCards.length,'blue','','🃏');
+  // 頂部改為「帳單三期總覽」（原四個統計卡已移除）
+  renderCCPeriodOverview();
 
   let html = DB.creditCards.map(c => {
     const bal     = cardBalance(c.id);
