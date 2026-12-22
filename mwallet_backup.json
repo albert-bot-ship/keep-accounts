@@ -9067,6 +9067,34 @@
       "isTransfer": false,
       "transferPairTxnId": "mxy1i6l6882i1",
       "payForPeriodEnd": "2026-12-16"
+    },
+    {
+      "id": "mxy1x7hoaur08",
+      "date": "2026-12-22",
+      "amount": -3504,
+      "desc": "轉帳 → 台新銀行",
+      "category": "mxipzm58hqaif",
+      "sourceId": "mov4r1sf9uw5u",
+      "sourceType": "account",
+      "notes": "",
+      "isTransfer": true,
+      "layerId": "mowt3b5ret5t3",
+      "transferPairId": "mxy1x7hobjl4c",
+      "transferPairTxnId": "mxy1x7hog1t4m"
+    },
+    {
+      "id": "mxy1x7hog1t4m",
+      "date": "2026-12-22",
+      "amount": 3504,
+      "desc": "轉入 ← 台灣銀行",
+      "category": "mxipzm58hqaif",
+      "sourceId": "mov6n7tlob32s",
+      "sourceType": "account",
+      "notes": "",
+      "isTransfer": true,
+      "layerId": "mwsogaz2q2bks",
+      "transferPairId": "mxy1x7hobjl4c",
+      "transferPairTxnId": "mxy1x7hoaur08"
     }
   ],
   "fixedExpenses": [],
