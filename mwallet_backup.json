@@ -9013,20 +9013,6 @@
       "transferPairTxnId": "mxy1apx4ls3ke"
     },
     {
-      "id": "mxy1apx4ls3ke",
-      "date": "2026-12-22",
-      "amount": 655,
-      "desc": "繳款入帳 — 兆豐-嘎嘎龍",
-      "category": "mxipzm58hqaif",
-      "sourceId": "mov4hexngandg",
-      "sourceType": "card",
-      "notes": "",
-      "isPayment": true,
-      "isTransfer": false,
-      "transferPairTxnId": "mxy1apx47b1zb",
-      "payForPeriodEnd": "2026-12-16"
-    },
-    {
       "id": "mxy1crnqndw4c",
       "date": "2026-12-22",
       "amount": -14,
@@ -9053,6 +9039,34 @@
       "layerId": "mp76aznhv0bb6",
       "transferPairId": "mxy1crnqg2ddr",
       "transferPairTxnId": "mxy1crnqndw4c"
+    },
+    {
+      "id": "mxy1i6l6882i1",
+      "date": "2026-12-22",
+      "amount": -655,
+      "desc": "信用卡繳款 — 兆豐-嘎嘎龍",
+      "category": "mxipzm58hqaif",
+      "sourceId": "mtl2it4u1wcgu",
+      "sourceType": "account",
+      "notes": "",
+      "isPayment": true,
+      "isTransfer": false,
+      "layerId": "mtl2odqp1z2r8",
+      "transferPairTxnId": "mxy1i6l6oc2r4"
+    },
+    {
+      "id": "mxy1i6l6oc2r4",
+      "date": "2026-12-22",
+      "amount": 655,
+      "desc": "繳款入帳 — 兆豐-嘎嘎龍",
+      "category": "mxipzm58hqaif",
+      "sourceId": "mov4hexngandg",
+      "sourceType": "card",
+      "notes": "",
+      "isPayment": true,
+      "isTransfer": false,
+      "transferPairTxnId": "mxy1i6l6882i1",
+      "payForPeriodEnd": "2026-12-16"
     }
   ],
   "fixedExpenses": [],
