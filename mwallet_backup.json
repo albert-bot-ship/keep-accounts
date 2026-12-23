@@ -8607,7 +8607,8 @@
       "isSavingsAllocation": false,
       "isTransferOut": false,
       "isTransferIn": false,
-      "isFixed": false
+      "isFixed": false,
+      "rebateRate": 2
     },
     {
       "id": "mxsqqzwaqmi78",
