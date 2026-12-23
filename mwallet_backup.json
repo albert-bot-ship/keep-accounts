@@ -8623,7 +8623,8 @@
       "isSavingsAllocation": false,
       "isTransferOut": false,
       "isTransferIn": false,
-      "isFixed": false
+      "isFixed": false,
+      "rebateRate": 3.3
     },
     {
       "id": "mxsrt2ml4ajcy",
@@ -8859,7 +8860,8 @@
       "isSavingsAllocation": false,
       "isTransferOut": false,
       "isTransferIn": false,
-      "isFixed": false
+      "isFixed": false,
+      "rebateRate": 2
     },
     {
       "id": "mxwyol7leabb1",
@@ -8879,7 +8881,8 @@
       "isSavingsAllocation": false,
       "isTransferOut": false,
       "isTransferIn": false,
-      "isFixed": false
+      "isFixed": false,
+      "rebateRate": 2
     },
     {
       "id": "mxx0t2mik0oyx",
@@ -8899,7 +8902,8 @@
       "isSavingsAllocation": false,
       "isTransferOut": false,
       "isTransferIn": false,
-      "isFixed": false
+      "isFixed": false,
+      "rebateRate": 3.3
     },
     {
       "id": "mxy0yo0m1l8ev",
