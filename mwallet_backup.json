@@ -54,7 +54,9 @@
       "graceDays": 2,
       "startExtDays": 3,
       "last4": "4026",
-      "walletName": "國泰世華CUBE卡"
+      "walletName": "國泰世華CUBE卡",
+      "pointStartDate": "2026-12-23",
+      "pointStart": 0
     },
     {
       "id": "mwd08rcboujeq",
@@ -96,7 +98,9 @@
           "monthlyAmt": null,
           "reimbursable": false
         }
-      ]
+      ],
+      "pointStartDate": "2026-12-23",
+      "pointStart": 0
     },
     {
       "id": "mov4hexngandg",
