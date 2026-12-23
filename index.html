@@ -8064,51 +8064,37 @@ function ccovDetailHtml(card, p) {
 // ════════════════════════════════════════════════════════════════
 // 信用卡回饋點數帳（每張卡各自一本）
 // 餘額 = 期初點數 + 每筆消費即時入點 + 手動調整 − 消費折抵用掉的點數
-// 每筆入點 = 消費金額 × 這筆的回饋率（記帳時預設帶入卡片基本回饋率，可當筆修改）÷ 點數換算，無條件捨去
-// 只計算「點數帳啟用日」之後的紀錄；啟用前的消費不入點、折抵不扣點
+// 入點：只算記帳時有填「回饋率」的消費；入點 = 消費金額 × 回饋率 ÷ 點數換算，無條件捨去
+// 扣點：只算點數帳上線後儲存的折抵（紀錄上有 ptRedeem 標記）；舊的折抵紀錄不扣點
+// 不設啟用日：回饋率欄位是點數帳一起新增的，舊紀錄都沒有，所以不會和期初點數重複
 // ════════════════════════════════════════════════════════════════
-// 點數帳啟用日預設：這張卡本期帳單的起始日（依表單上目前填的結帳日計算；沒有結帳日時用今天）
-function cardPtDefaultStart(c, fromForm) {
-  const f = id => fromForm ? +(document.getElementById(id)?.value) || 0 : 0;
-  const bd = f('cBillingDay') || c?.billingDay;
-  if (!bd) return today();
-  const p = cardBillingPeriod({ ...(c || {}), billingDay: bd,
-    graceDays: fromForm ? f('cGraceDays') : (c?.graceDays || 0),
-    startExtDays: fromForm ? f('cStartExtDays') : (c?.startExtDays || 0) });
-  return p?.periodStart || today();
-}
-function setCardPtStartToPeriod() {
-  const el = document.getElementById('cPtStartDate'); if (!el) return;
-  el.value = cardPtDefaultStart(modalType === 'editCard' ? getCard(editTarget) : null, true);
-  toast('啟用日已設為本期起始日 ' + el.value.slice(5).replace('-', '/') + '，期初點數請填這天的點數', 'info');
-}
 function cardPtRate(card) { return +card?.pointRate > 0 ? +card.pointRate : 1; }
-function cardPointsOn(card) { return !!card?.pointStartDate; }
+function cardPointsOn(card) { return !!(card?.pointsOn || card?.pointStartDate); }
 function txnRebateRate(t, card) { return (t.rebateRate != null && t.rebateRate !== '') ? +t.rebateRate : (+card?.cashbackRate || 0); }
 function ptFmt(n) { return Math.round(n).toLocaleString('zh-TW'); }
-function ptInScope(t, card) { return !!card && cardPointsOn(card) && t.sourceType === 'card' && t.sourceId === card.id && !!t.date && t.date >= card.pointStartDate && !t.isPayment && !t.isAdjust; }
-// 一筆消費即時入點（退款為負）；點數兌換紀錄不入點
+function ptInScope(t, card) { return !!card && cardPointsOn(card) && t.sourceType === 'card' && t.sourceId === card.id && !t.isPayment && !t.isAdjust; }
+// 一筆消費即時入點（退款為負）；只算有填回饋率的紀錄，點數兌換紀錄不入點
 function txnEarnPts(t, card) {
-  if (!ptInScope(t, card) || t.isRedemption) return 0;
-  const r = txnRebateRate(t, card); if (!r) return 0;
+  if (!ptInScope(t, card) || t.isRedemption || t.rebateRate == null || t.rebateRate === '') return 0;
+  const r = +t.rebateRate || 0; if (!r) return 0;
   const pts = Math.floor(Math.abs(t.amount) * r / 100 / cardPtRate(card));
   return t.amount < 0 ? pts : -pts;
 }
 // 一筆消費折抵用掉的點數
 function txnRedeemPts(t, card) {
-  if (!ptInScope(t, card)) return 0;
+  if (!ptInScope(t, card) || !t.ptRedeem) return 0;
   const off = txnOffset(t);
   return off > 0 ? Math.round(off / cardPtRate(card)) : 0;
 }
 // 點數帳摘要：餘額與明細
 function cardPointsSummary(card) {
   if (!cardPointsOn(card)) return null;
-  const start = card.pointStartDate, rate = cardPtRate(card);
-  const entries = [{ date: start, kind: 'start', pts: +card.pointStart || 0, label: '期初點數', ord: 0 }];
+  const rate = cardPtRate(card);
+  const entries = [{ date: '0000-00-00', showDate: card.pointSetAt || '', kind: 'start', pts: +card.pointStart || 0, label: '期初點數', ord: 0 }];
   let earned = 0, redeemed = 0, adjust = 0;
   DB.transactions.forEach(t => {
     const ep = txnEarnPts(t, card);
-    if (ep) { earned += ep; entries.push({ date: t.date, kind: 'earn', pts: ep, label: `${t.desc || '消費'}・回饋 ${txnRebateRate(t, card)}%`, txnId: t.id, ord: 1 }); }
+    if (ep) { earned += ep; entries.push({ date: t.date, kind: 'earn', pts: ep, label: `${t.desc || '消費'}・回饋 ${+t.rebateRate}%`, txnId: t.id, ord: 1 }); }
     const rp = txnRedeemPts(t, card);
     if (rp) { redeemed += rp; entries.push({ date: t.date, kind: 'redeem', pts: -rp, label: `${t.desc || '消費'}・折抵 NT$${fmtNum(txnOffset(t))}`, txnId: t.id, ord: 2 }); }
   });
@@ -8140,7 +8126,8 @@ function cardPointsBodyHtml(cardId) {
   if (!s) return '<div class="empty-state">這張卡還沒啟用點數帳，請到卡片設定勾選「啟用點數帳」</div>';
   const KIND = { start: '期初', earn: '入點', redeem: '折抵', adjust: '調整' };
   const rows = s.entries.map(e => {
-    const md = e.date.slice(5).replace('-', '/');
+    const dd = e.kind === 'start' ? e.showDate : e.date;
+    const md = dd ? dd.slice(5).replace('-', '/') : '—';
     let extra = '';
     if (e.kind === 'adjust') extra = `<div class="pt-fix"><button type="button" class="btn btn-danger btn-sm" onclick="deletePointAdjust('${cardId}','${e.logId}')">刪除這筆調整</button></div>`;
     return `<div class="pt-row pt-${e.kind}"${e.txnId ? ` onclick="openModal('editTxn','${e.txnId}')"` : ''}>
@@ -8153,7 +8140,7 @@ function cardPointsBodyHtml(cardId) {
   }).join('');
   return `<div class="pt-head">
       <div><small>目前點數</small><b class="${s.balance < 0 ? 'neg' : ''}">${ptFmt(s.balance)}</b><em>≈ NT$${fmtNum(s.balance * s.rate)}</em></div>
-      <div class="pt-head-r"><span>累計入點 +${ptFmt(s.earned)}・折抵 −${ptFmt(s.redeemed)}</span><span>1 點 = NT$${s.rate}</span><span>啟用日 ${c.pointStartDate}</span></div>
+      <div class="pt-head-r"><span>累計入點 +${ptFmt(s.earned)}・折抵 −${ptFmt(s.redeemed)}</span><span>1 點 = NT$${s.rate}</span></div>
     </div>
     ${s.balance < 0 ? '<div class="pt-warn">⚠ 點數餘額為負，代表折抵用掉的點數比紀錄的多；實際入點和估算有落差時，可用下方「手動調整」補差額</div>' : ''}
     <div class="pt-add">
@@ -8194,7 +8181,7 @@ function syncTxnRebateField() {
   if (!grp || !inp) return;
   const card = txnFormCard();
   grp.style.display = card ? '' : 'none';
-  if (card && inp.dataset.auto !== '0') inp.value = (+card.cashbackRate || 0) || '';
+  if (card && inp.dataset.auto !== '0') inp.value = (+card.cashbackRate || 0) || '';  // 卡片沒設基本回饋率就留空
   // 金額、回饋率改變時即時更新入點與折抵預覽（只綁一次）
   ['tAmt','tRebate'].forEach(id => { const el = document.getElementById(id); if (el && !el.dataset.ptBound) { el.dataset.ptBound = '1'; el.addEventListener('input', updateTxnPtPreview); } });
   updateTxnPtPreview();
@@ -8202,8 +8189,8 @@ function syncTxnRebateField() {
 // 表單上這筆會入幾點（依目前填的金額、回饋率、類型）
 function txnFormEarnPts(card) {
   if (!card || !cardPointsOn(card)) return 0;
-  const type = v('tType'), amt = Math.abs(+v('tAmt') || 0), r = parseFloat(v('tRebate')) || 0, date = v('tDate') || today();
-  if (!amt || !r || date < card.pointStartDate || type === 'redemption' || type === 'income' || type === 'transferIn' || type === 'transferOut') return 0;
+  const type = v('tType'), amt = Math.abs(+v('tAmt') || 0), r = parseFloat(v('tRebate')) || 0;
+  if (!amt || !r || type === 'redemption' || type === 'income' || type === 'transferIn' || type === 'transferOut') return 0;
   return Math.floor(amt * r / 100 / cardPtRate(card));
 }
 // 這筆折抵要扣多少點、扣完剩多少（編輯時先把這筆原本扣的點數加回來）
@@ -8212,7 +8199,7 @@ function updateTxnPtPreview() {
   const hint = document.getElementById('tRebateHint');
   if (hint) {
     const ep = txnFormEarnPts(card);
-    hint.textContent = !card ? '' : `卡片基本回饋率 ${+card.cashbackRate || 0}%，這筆不同時直接修改` + (cardPointsOn(card) && ep ? `・這筆入 ${ptFmt(ep)} 點` : '');
+    hint.textContent = !card ? '' : (cardPointsOn(card) ? (ep ? `這筆入 ${ptFmt(ep)} 點` : '填這筆的回饋率，就會依此入點') : (+card.cashbackRate ? `卡片基本回饋率 ${+card.cashbackRate}%` : ''));
   }
   const box = document.getElementById('tPtPreview'); if (!box) return;
   const off = parseFloat(v('tFeeOffsetAmt')) || 0;
@@ -10468,14 +10455,12 @@ function openModal(type,id,preCard,preAcc,extraId) {
       <div class="form-group"><label class="form-label">點數換算（1點=NT$）</label><input class="form-input" id="cPtRate" type="number" step="0.01" value="${c?.pointRate||0}" placeholder="e.g. 0.5"></div>
     </div>
     <div class="form-group">
-      <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer"><input type="checkbox" id="cPtOn" ${c?.pointStartDate?'checked':''} onchange="document.getElementById('cPtBox').style.display=this.checked?'':'none'"> 🎁 啟用點數帳（記錄回饋點數，消費折抵自動扣點）</label>
-      <div id="cPtBox" style="display:${c?.pointStartDate?'':'none'};margin-top:8px">
+      <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer"><input type="checkbox" id="cPtOn" ${cardPointsOn(c)?'checked':''} onchange="document.getElementById('cPtBox').style.display=this.checked?'':'none'"> 🎁 啟用點數帳（記錄回饋點數，消費折抵自動扣點）</label>
+      <div id="cPtBox" style="display:${cardPointsOn(c)?'':'none'};margin-top:8px">
         <div class="form-row">
           <div class="form-group"><label class="form-label">期初點數</label><input class="form-input" id="cPtStart" type="number" step="1" value="${c?.pointStart||0}" placeholder="銀行 App 上目前的點數"></div>
-          <div class="form-group"><label class="form-label">點數帳啟用日</label><input class="form-input" id="cPtStartDate" type="date" value="${c?.pointStartDate||cardPtDefaultStart(c)}">
-            <button type="button" class="btn btn-ghost btn-sm" style="margin-top:6px;width:100%" onclick="setCardPtStartToPeriod()">設為本期起始日</button></div>
         </div>
-        <div style="font-size:11px;color:var(--tx-muted)">💡 啟用日預設為本期帳單的起始日，期初點數請填「啟用日當天」的點數；啟用日之後的消費才入點、折抵才扣點；回饋率記帳時預設帶入上方「現金回饋率」，點數換算沒填視為 1 點 = NT$1</div>
+        <div style="font-size:11px;color:var(--tx-muted)">💡 期初點數填銀行 App 目前的點數；記帳時有填「回饋率」的消費會即時入點，填「折抵金額」的消費會扣點。點數換算沒填視為 1 點 = NT$1</div>
       </div>
     </div>
     <div class="form-group"><label class="form-label">代表顏色</label>${colorPicker('cColor',c?.color||'#C8102E')}</div>
@@ -11195,7 +11180,8 @@ function saveCard() {
   const obj={name,color:v('cColor'),icon:v('cIcon'),limit:+v('cLimit')||0,
     billingDay:+v('cBillingDay')||null, dueDay:+v('cDueDay')||null, graceDays:+v('cGraceDays')||0, startExtDays:+v('cStartExtDays')||0,
     cashbackRate:+v('cCashback')||0, pointRate:+v('cPtRate')||0,
-    pointStartDate: document.getElementById('cPtOn')?.checked ? (v('cPtStartDate')||today()) : '',
+    pointsOn: !!document.getElementById('cPtOn')?.checked, pointStartDate: '',
+    pointSetAt: document.getElementById('cPtOn')?.checked ? ((modalType==='editCard' && getCard(editTarget)?.pointSetAt) || today()) : '',
     pointStart: document.getElementById('cPtOn')?.checked ? (Math.round(+v('cPtStart'))||0) : 0,
     last4:(document.getElementById('cLast4')?.value||'').trim(), walletName:(document.getElementById('cWalletName')?.value||'').trim(),
     cardTheme: document.getElementById('cardThemeVal')?.value||'default'};
@@ -11333,7 +11319,7 @@ function saveTxn() {
   // 點數帳：折抵點數不足時提醒，仍可儲存
   if (sType==='card' && amount < 0 && offAmtIn > 0) {
     const pc = getCard(sId);
-    if (pc && cardPointsOn(pc) && date >= pc.pointStartDate) {
+    if (pc && cardPointsOn(pc)) {
       const need = Math.round(offAmtIn / cardPtRate(pc)), avail = txnPtAvailable(pc) + txnFormEarnPts(pc);
       if (need > avail && !confirm(`點數不足：這筆要扣 ${ptFmt(need)} 點，目前只有 ${ptFmt(avail)} 點。\n\n仍要儲存嗎？（點數餘額會變成負數）`)) return;
     }
@@ -11342,6 +11328,13 @@ function saveTxn() {
   const txnObj = {date,amount,desc,category:isTfType?'':catId,sourceId:sId,sourceType:sType,notes,isRedemption:isRed,layerId,layerAmounts:layerAmounts||undefined,tags,rebateRate:(sType==='card'&&amount<0&&!isRed&&rrRaw!=null&&rrRaw!=='')?+rrRaw:undefined,fee:fee||0,feeOffset:false,feeOffsetAmt:(amount<0?(parseFloat(document.getElementById('tFeeOffsetAmt')?.value)||0):0),isSavingsAllocation:!!document.getElementById('tIsSavings')?.checked,
     isTransferOut, isTransferIn, countInStats, isSubsidy,
     ...(hasFx ? {fxCurrency, fxAmount: amount<0 ? -fxAmtRaw : fxAmtRaw} : {})};
+  {
+    const pc2 = sType==='card' ? getCard(sId) : null;
+    const offNew = txnObj.feeOffsetAmt || 0;
+    const oldT = modalType==='editTxn' ? DB.transactions.find(t=>t.id===editTarget) : null;
+    const flag = !!(pc2 && cardPointsOn(pc2) && offNew > 0 && (!oldT || oldT.ptRedeem || offNew !== txnOffset(oldT)));
+    txnObj.ptRedeem = flag || undefined;
+  }
   if(modalType==='editTxn'){
     const thisTxn = DB.transactions.find(t=>t.id===editTarget);
     const oldAmt = thisTxn.amount;
