@@ -1362,7 +1362,7 @@
       "sourceType": "account",
       "notes": "",
       "isTransfer": true,
-      "layerId": "mq0cktfww1enz",
+      "layerId": "mowt3b5ret5t3",
       "transferPairId": "mtmcai9k9x234",
       "transferPairTxnId": "mtmcai9kfdoki"
     },
@@ -9132,34 +9132,6 @@
       "layerId": "mp76aznhv0bb6",
       "transferPairId": "mxy3o49971iax",
       "transferPairTxnId": "mxy3o499tzfez"
-    },
-    {
-      "id": "mxy3ptv9wtshi",
-      "date": "2026-12-22",
-      "amount": -1020,
-      "desc": "轉帳 → 台灣銀行",
-      "category": "mxipzm58hqaif",
-      "sourceId": "mov4r1sf9uw5u",
-      "sourceType": "account",
-      "notes": "",
-      "isTransfer": true,
-      "layerId": "mowt3b5ret5t3",
-      "transferPairId": "mxy3ptv9a3k44",
-      "transferPairTxnId": "mxy3ptv957nx9"
-    },
-    {
-      "id": "mxy3ptv957nx9",
-      "date": "2026-12-22",
-      "amount": 1020,
-      "desc": "轉入 ← 台灣銀行",
-      "category": "mxipzm58hqaif",
-      "sourceId": "mov4r1sf9uw5u",
-      "sourceType": "account",
-      "notes": "",
-      "isTransfer": true,
-      "layerId": "mx5gyz7ojqcr3",
-      "transferPairId": "mxy3ptv9a3k44",
-      "transferPairTxnId": "mxy3ptv9wtshi"
     },
     {
       "id": "mxy3xyslg2iid",
