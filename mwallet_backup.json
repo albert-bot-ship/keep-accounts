@@ -8608,7 +8608,9 @@
       "isTransferOut": false,
       "isTransferIn": false,
       "isFixed": false,
-      "rebateRate": 2
+      "rebateRate": 2,
+      "reimbursed": true,
+      "reimbursedDate": "2026-12-24"
     },
     {
       "id": "mxsqqzwaqmi78",
@@ -9310,6 +9312,26 @@
       "layerId": "mp76aznhv0bb6",
       "transferPairId": "my0gay5aq574o",
       "transferPairTxnId": "my0gay5ab478x"
+    },
+    {
+      "id": "my0ynqdzibo9r",
+      "date": "2026-12-24",
+      "amount": 981,
+      "desc": "",
+      "category": "mp9msdpowi02o",
+      "sourceId": "mov4r1sf9uw5u",
+      "sourceType": "account",
+      "notes": "",
+      "isRedemption": false,
+      "layerId": "mq8v1xxlmsfhq",
+      "tags": [],
+      "fee": 0,
+      "feeOffset": false,
+      "feeOffsetAmt": 0,
+      "isSavingsAllocation": false,
+      "isTransferOut": false,
+      "isTransferIn": false,
+      "isFixed": false
     }
   ],
   "fixedExpenses": [],
