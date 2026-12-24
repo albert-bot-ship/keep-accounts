@@ -9332,6 +9332,34 @@
       "isTransferOut": false,
       "isTransferIn": false,
       "isFixed": false
+    },
+    {
+      "id": "my106xrcgt1g2",
+      "date": "2026-12-24",
+      "amount": -981,
+      "desc": "轉帳 → 台灣銀行",
+      "category": "mxipzm58hqaif",
+      "sourceId": "mov4r1sf9uw5u",
+      "sourceType": "account",
+      "notes": "",
+      "isTransfer": true,
+      "layerId": "mq8v1xxlmsfhq",
+      "transferPairId": "my106xrc67yyq",
+      "transferPairTxnId": "my106xrchhuu1"
+    },
+    {
+      "id": "my106xrchhuu1",
+      "date": "2026-12-24",
+      "amount": 981,
+      "desc": "轉入 ← 台灣銀行",
+      "category": "mxipzm58hqaif",
+      "sourceId": "mov4r1sf9uw5u",
+      "sourceType": "account",
+      "notes": "",
+      "isTransfer": true,
+      "layerId": "msoaaqi4bf9j2",
+      "transferPairId": "my106xrc67yyq",
+      "transferPairTxnId": "my106xrcgt1g2"
     }
   ],
   "fixedExpenses": [],
