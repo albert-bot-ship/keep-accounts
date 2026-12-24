@@ -9360,6 +9360,26 @@
       "layerId": "msoaaqi4bf9j2",
       "transferPairId": "my106xrc67yyq",
       "transferPairTxnId": "my106xrcgt1g2"
+    },
+    {
+      "id": "my149li5puxnn",
+      "date": "2026-12-13",
+      "amount": -608,
+      "desc": "蝦皮eSIM",
+      "category": "mpkpd5uhst1z2",
+      "sourceId": "mov4et7fpt7kr",
+      "sourceType": "card",
+      "notes": "",
+      "isRedemption": false,
+      "layerId": "mowvgma9od1k8",
+      "tags": [],
+      "fee": 0,
+      "feeOffset": false,
+      "feeOffsetAmt": 0,
+      "isSavingsAllocation": false,
+      "isTransferOut": false,
+      "isTransferIn": false,
+      "isFixed": false
     }
   ],
   "fixedExpenses": [],
