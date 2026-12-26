@@ -9534,6 +9534,92 @@
       "layerId": "mx5gyz7ojqcr3",
       "transferPairId": "my3bdwhyqzv0b",
       "transferPairTxnId": "my3bdwhyzmnwt"
+    },
+    {
+      "id": "my4gm6uku481q",
+      "date": "2026-12-26",
+      "amount": -6000,
+      "desc": "轉帳 → 台新銀行",
+      "category": "mxipzm58hqaif",
+      "sourceId": "mov74st8ti4ry",
+      "sourceType": "account",
+      "notes": "",
+      "isTransfer": true,
+      "layerId": null,
+      "layerAmounts": [
+        {
+          "layerId": "mowtfdp3hzho9",
+          "amount": -1000
+        },
+        {
+          "layerId": "mowth9638y3fm",
+          "amount": -5000
+        }
+      ],
+      "transferPairId": "my4gm6ukspaws",
+      "transferPairTxnId": "my4gm6uk44pgk"
+    },
+    {
+      "id": "my4gm6uk44pgk",
+      "date": "2026-12-26",
+      "amount": 6000,
+      "desc": "轉入 ← 郵局",
+      "category": "mxipzm58hqaif",
+      "sourceId": "mov6n7tlob32s",
+      "sourceType": "account",
+      "notes": "",
+      "isTransfer": true,
+      "layerId": "mwsofwm2alk97",
+      "transferPairId": "my4gm6ukspaws",
+      "transferPairTxnId": "my4gm6uku481q"
+    },
+    {
+      "id": "my4gmjainj054",
+      "date": "2026-12-26",
+      "amount": -17020,
+      "desc": "轉帳 → 台新銀行",
+      "category": "mxipzm58hqaif",
+      "sourceId": "mov74st8ti4ry",
+      "sourceType": "account",
+      "notes": "",
+      "isTransfer": true,
+      "layerId": "mowtfdp3hzho9",
+      "transferPairId": "my4gmjaittqsv",
+      "transferPairTxnId": "my4gmjaimg29x"
+    },
+    {
+      "id": "my4gmjaimg29x",
+      "date": "2026-12-26",
+      "amount": 17020,
+      "desc": "轉入 ← 郵局",
+      "category": "mxipzm58hqaif",
+      "sourceId": "mov6n7tlob32s",
+      "sourceType": "account",
+      "notes": "",
+      "isTransfer": true,
+      "layerId": "mwsogaz2q2bks",
+      "transferPairId": "my4gmjaittqsv",
+      "transferPairTxnId": "my4gmjainj054"
+    },
+    {
+      "id": "my4goigy8wzet",
+      "date": "2026-12-26",
+      "amount": -6000,
+      "desc": "",
+      "category": "mowt158jjsaq7",
+      "sourceId": "mov6n7tlob32s",
+      "sourceType": "account",
+      "notes": "",
+      "isRedemption": false,
+      "layerId": "mwsofwm2alk97",
+      "tags": [],
+      "fee": 0,
+      "feeOffset": false,
+      "feeOffsetAmt": 0,
+      "isSavingsAllocation": false,
+      "isTransferOut": false,
+      "isTransferIn": false,
+      "isFixed": false
     }
   ],
   "fixedExpenses": [],
