@@ -2066,6 +2066,7 @@ async function loadFromGitHub() {
     if (!Array.isArray(data.transactions)) throw new Error('缺少 transactions');
     if (!Array.isArray(data.categories))   throw new Error('缺少 categories');
     DB = data;
+    delete DB.widgetSummary; // 只給 Scriptable 小工具用
     if (!DB.userTags)       DB.userTags = [];
     if (!DB.creditCards)    DB.creditCards = [];
     if (!DB.bankAccounts)   DB.bankAccounts = [];
@@ -7403,6 +7404,10 @@ function renderCCLayerSelector() {
   html += '<div class="dls-result-top"><span>剩餘生活費' + (fxPendSel ? '<span style="font-size:10px;color:var(--warn);margin-left:6px">不含外幣（匯率載入中）</span>' : '') + '</span>'
        + (anySel ? '<button type="button" class="dls-mini-btn" onclick="clearAllDashLayers()">↺ 全部清除</button>' : '') + '</div>';
   const pi = salaryPeriodInfo();
+  // 給 Scriptable 小工具摘要用（備份時一起存進 widgetSummary）
+  window._dlsSnap = { anySel, remain: Math.round(remain), bankTotal: Math.round(bankTotal), ccTotal: Math.round(ccTotal),
+    daily: pi.daysLeft > 0 ? Math.round(remain / pi.daysLeft) : 0, daysLeft: pi.daysLeft, pct: pi.pct, from: pi.from,
+    to: pi.endDate.getFullYear()+'-'+String(pi.endDate.getMonth()+1).padStart(2,'0')+'-'+String(pi.endDate.getDate()).padStart(2,'0') };
   html += '<div class="dls-result-main">';
   if (anySel) {
     const daily = pi.daysLeft > 0 ? Math.round(remain / pi.daysLeft) : 0;
@@ -10453,7 +10458,7 @@ function exportData() {
 function importData(e) {
   const f=e.target.files[0]; if(!f) return;
   const r=new FileReader();
-  r.onload=ev=>{try{DB=JSON.parse(ev.target.result);saveDB();toast('匯入成功！','success');renderPage('settings');}catch{toast('匯入失敗','danger');}};
+  r.onload=ev=>{try{DB=JSON.parse(ev.target.result);delete DB.widgetSummary;saveDB();toast('匯入成功！','success');renderPage('settings');}catch{toast('匯入失敗','danger');}};
   r.readAsText(f); e.target.value='';
 }
 function confirmClearAll() {
@@ -14181,9 +14186,42 @@ function dismissBackup() {
   if (b) b.style.display = 'none';
 }
 
+// ════════════════════════════════════════════════════════════════
+// Scriptable 小工具摘要：備份時把已算好的數字一起存進 mwallet_backup.json 的 widgetSummary
+// 小工具只負責顯示，計算邏輯只在 App 裡一份，數字和 App 完全一致
+// ════════════════════════════════════════════════════════════════
+function buildWidgetSummary() {
+  try {
+    if (!window._dlsSnap) { try { renderCCLayerSelector(); } catch (e) {} }
+    const d = window._dlsSnap || {};
+    const td = today();
+    const cyc = getSalaryCycle();
+    const rtx = DB.transactions.filter(t => t.date >= cyc.from && t.date <= td);
+    const spend = rtx.filter(t => t.amount < 0 && !isPersonalStatExcluded(t)).reduce((s, t) => s + spendAmt(t), 0) - subsidySum(null, rtx);
+    const income = rtx.filter(t => t.amount > 0 && !isPersonalStatExcluded(t)).reduce((s, t) => s + t.amount, 0);
+    const cards = (DB.creditCards || []).map(c => {
+      const cd = ccovCardData(c); if (!cd) return null;
+      const P = cd.P, ps = cardPointsSummary(c);
+      const bizPending = DB.transactions.filter(t => isReimbPendingTxn(t, c) && !txnReimbursed(t)).reduce((s, t) => s + Math.abs(t.amount), 0);
+      return { name: c.name, color: c.color || '#0057B8',
+        prev: { from: P.prev.periodStart, to: P.prev.periodEnd, total: P.prev.total, paid: P.prev.paid, unpaid: P.prev.unpaid, due: P.prev.due },
+        cur:  { from: P.cur.periodStart,  to: P.cur.periodEnd,  total: P.cur.total, personal: P.cur.personal, biz: P.cur.biz, due: P.cur.due },
+        next: { total: P.next.total, est: P.next.est },
+        points: ps ? Math.round(ps.balance) : null, bizPending: Math.round(bizPending) };
+    }).filter(Boolean);
+    const src = bizSrc();
+    return { v: 1, generatedAt: new Date().toISOString(), today: td,
+      life: { selected: !!d.anySel, remain: d.remain || 0, daily: d.daily || 0, bankTotal: d.bankTotal || 0, ccTotal: d.ccTotal || 0,
+        daysLeft: d.daysLeft != null ? d.daysLeft : salaryPeriodInfo().daysLeft, pct: d.pct || 0, from: d.from || cyc.from, to: d.to || '' },
+      period: { from: cyc.from, spend: Math.round(spend), income: Math.round(income) },
+      cards,
+      biz: { pending: cards.reduce((s, c) => s + c.bizPending, 0), srcBalance: src ? Math.round(layerDynamicBalance(src.accId, src.layerId)) : null } };
+  } catch (e) { console.warn('[mwallet] widgetSummary 失敗', e); return null; }
+}
+
 // Override exportData (唯讀模式，僅下載，不寫 localStorage)
 function exportData() {
-  const b=new Blob([JSON.stringify(DB,null,2)],{type:'application/json'});
+  const b=new Blob([JSON.stringify({ ...DB, widgetSummary: buildWidgetSummary() },null,2)],{type:'application/json'});
   const a=document.createElement('a'); a.href=URL.createObjectURL(b);
   a.download='mwallet_backup.json'; a.click();
   // 匯出成功 → 清空 localStorage 暫存（已安全存到 json 檔）
