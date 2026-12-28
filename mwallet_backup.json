@@ -10274,5 +10274,188 @@
     "2026-10-23": {
       "mwj2nx86gowmq": "off"
     }
+  },
+  "widgetSummary": {
+    "v": 1,
+    "generatedAt": "2026-12-28T09:11:00.381Z",
+    "today": "2026-12-28",
+    "life": {
+      "selected": true,
+      "remain": 13921,
+      "daily": 516,
+      "bankTotal": 25950,
+      "ccTotal": 12029,
+      "daysLeft": 27,
+      "pct": 13,
+      "from": "2026-12-24",
+      "to": "2027-01-24"
+    },
+    "period": {
+      "from": "2026-12-24",
+      "spend": 10322,
+      "income": 37876
+    },
+    "cards": [
+      {
+        "name": "CUBE",
+        "color": "#54b02d",
+        "prev": {
+          "from": "2026-11-08",
+          "to": "2026-12-08",
+          "total": 93471,
+          "paid": 93471,
+          "unpaid": 0,
+          "due": "2026-12-26"
+        },
+        "cur": {
+          "from": "2026-12-08",
+          "to": "2027-01-08",
+          "total": 4939,
+          "personal": 3958,
+          "biz": 981,
+          "due": "2027-01-26"
+        },
+        "next": {
+          "total": 2222,
+          "est": 2222
+        },
+        "points": 19,
+        "bizPending": 0
+      },
+      {
+        "name": "台新Richart",
+        "color": "#d6d6d6",
+        "prev": {
+          "from": "2026-11-15",
+          "to": "2026-12-15",
+          "total": 21284,
+          "paid": 0,
+          "unpaid": 21284,
+          "due": "2027-01-02"
+        },
+        "cur": {
+          "from": "2026-12-15",
+          "to": "2027-01-15",
+          "total": 4256,
+          "personal": 4256,
+          "biz": 0,
+          "due": "2027-02-02"
+        },
+        "next": {
+          "total": 0,
+          "est": 0
+        },
+        "points": 83,
+        "bizPending": 0
+      },
+      {
+        "name": "兆豐-嘎嘎龍",
+        "color": "#9b34b0",
+        "prev": {
+          "from": "2026-11-16",
+          "to": "2026-12-16",
+          "total": 655,
+          "paid": 655,
+          "unpaid": 0,
+          "due": "2027-01-04"
+        },
+        "cur": {
+          "from": "2026-12-16",
+          "to": "2027-01-16",
+          "total": 792,
+          "personal": 792,
+          "biz": 0,
+          "due": "2027-02-04"
+        },
+        "next": {
+          "total": 0,
+          "est": 0
+        },
+        "points": null,
+        "bizPending": 0
+      },
+      {
+        "name": "玉山中友卡",
+        "color": "#0400fa",
+        "prev": {
+          "from": "2026-11-19",
+          "to": "2026-12-19",
+          "total": 0,
+          "paid": 0,
+          "unpaid": 0,
+          "due": "2027-01-06"
+        },
+        "cur": {
+          "from": "2026-12-19",
+          "to": "2027-01-19",
+          "total": 0,
+          "personal": 0,
+          "biz": 0,
+          "due": "2027-02-06"
+        },
+        "next": {
+          "total": 0,
+          "est": 0
+        },
+        "points": null,
+        "bizPending": 0
+      },
+      {
+        "name": "遠東樂+卡",
+        "color": "#607D8B",
+        "prev": {
+          "from": "2026-11-03",
+          "to": "2026-12-03",
+          "total": 5631,
+          "paid": 5631,
+          "unpaid": 0,
+          "due": "2026-12-24"
+        },
+        "cur": {
+          "from": "2026-12-03",
+          "to": "2027-01-03",
+          "total": 240,
+          "personal": 240,
+          "biz": 0,
+          "due": "2027-01-24"
+        },
+        "next": {
+          "total": 0,
+          "est": 0
+        },
+        "points": null,
+        "bizPending": 0
+      },
+      {
+        "name": "兆豐 Mega one",
+        "color": "#b18cfe",
+        "prev": {
+          "from": "2026-11-04",
+          "to": "2026-12-04",
+          "total": 0,
+          "paid": 0,
+          "unpaid": 0,
+          "due": null
+        },
+        "cur": {
+          "from": "2026-12-04",
+          "to": "2027-01-04",
+          "total": 0,
+          "personal": 0,
+          "biz": 0,
+          "due": null
+        },
+        "next": {
+          "total": 0,
+          "est": 0
+        },
+        "points": null,
+        "bizPending": 0
+      }
+    ],
+    "biz": {
+      "pending": 0,
+      "srcBalance": 0
+    }
   }
 }
