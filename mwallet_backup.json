@@ -97,6 +97,14 @@
           "color": "#9929bd",
           "monthlyAmt": null,
           "reimbursable": false
+        },
+        {
+          "id": "my8i4uv5u22vo",
+          "label": "IU演唱會",
+          "amount": 0,
+          "color": "#42ffd0",
+          "monthlyAmt": null,
+          "reimbursable": false
         }
       ],
       "pointStartDate": "2026-12-23",
@@ -9660,6 +9668,66 @@
       "isTransferOut": false,
       "isTransferIn": false,
       "isFixed": false
+    },
+    {
+      "id": "my8i64ufcfd09",
+      "date": "2026-12-29",
+      "amount": -7180,
+      "desc": "IU演唱會",
+      "category": "mov4018zi207l",
+      "sourceId": "mwd08rcboujeq",
+      "sourceType": "card",
+      "notes": "",
+      "isRedemption": false,
+      "layerId": "my8i4uv5u22vo",
+      "tags": [],
+      "fee": 0,
+      "feeOffset": false,
+      "feeOffsetAmt": 0,
+      "isSavingsAllocation": false,
+      "isTransferOut": false,
+      "isTransferIn": false,
+      "isFixed": false
+    },
+    {
+      "id": "my8i6ga2fsnt0",
+      "date": "2026-12-29",
+      "amount": -7180,
+      "desc": "IU演唱會",
+      "category": "mov787fj4o49i",
+      "sourceId": "mwd08rcboujeq",
+      "sourceType": "card",
+      "notes": "",
+      "isRedemption": false,
+      "layerId": "my8i4uv5u22vo",
+      "tags": [],
+      "fee": 0,
+      "feeOffset": false,
+      "feeOffsetAmt": 0,
+      "isSavingsAllocation": false,
+      "isTransferOut": false,
+      "isTransferIn": false,
+      "isFixed": false
+    },
+    {
+      "id": "my8i6wxap5atw",
+      "date": "2026-12-29",
+      "amount": -166,
+      "desc": "麥當勞",
+      "category": "mov4018zwuesg",
+      "sourceId": "mov4et7fpt7kr",
+      "sourceType": "card",
+      "notes": "",
+      "isRedemption": false,
+      "layerId": "mowvgma9od1k8",
+      "tags": [],
+      "fee": 0,
+      "feeOffset": false,
+      "feeOffsetAmt": 0,
+      "isSavingsAllocation": false,
+      "isTransferOut": false,
+      "isTransferIn": false,
+      "isFixed": false
     }
   ],
   "fixedExpenses": [],
@@ -10277,22 +10345,22 @@
   },
   "widgetSummary": {
     "v": 1,
-    "generatedAt": "2026-12-28T09:11:00.381Z",
-    "today": "2026-12-28",
+    "generatedAt": "2026-12-29T09:28:16.383Z",
+    "today": "2026-12-29",
     "life": {
       "selected": true,
       "remain": 13921,
-      "daily": 516,
+      "daily": 535,
       "bankTotal": 25950,
       "ccTotal": 12029,
-      "daysLeft": 27,
-      "pct": 13,
+      "daysLeft": 26,
+      "pct": 16,
       "from": "2026-12-24",
       "to": "2027-01-24"
     },
     "period": {
       "from": "2026-12-24",
-      "spend": 10322,
+      "spend": 24848,
       "income": 37876
     },
     "cards": [
@@ -10310,8 +10378,8 @@
         "cur": {
           "from": "2026-12-08",
           "to": "2027-01-08",
-          "total": 4939,
-          "personal": 3958,
+          "total": 5105,
+          "personal": 4124,
           "biz": 981,
           "due": "2027-01-26"
         },
@@ -10336,8 +10404,8 @@
         "cur": {
           "from": "2026-12-15",
           "to": "2027-01-15",
-          "total": 4256,
-          "personal": 4256,
+          "total": 18616,
+          "personal": 18616,
           "biz": 0,
           "due": "2027-02-02"
         },
