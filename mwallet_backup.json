@@ -9728,6 +9728,26 @@
       "isTransferOut": false,
       "isTransferIn": false,
       "isFixed": false
+    },
+    {
+      "id": "my8i98dav6p1a",
+      "date": "2026-12-29",
+      "amount": -860,
+      "desc": "公務車加油",
+      "category": "mov787fj4o49i",
+      "sourceId": "mov4hexngandg",
+      "sourceType": "card",
+      "notes": "",
+      "isRedemption": false,
+      "layerId": "ms99d5blaff8x",
+      "tags": [],
+      "fee": 0,
+      "feeOffset": false,
+      "feeOffsetAmt": 0,
+      "isSavingsAllocation": false,
+      "isTransferOut": false,
+      "isTransferIn": false,
+      "isFixed": false
     }
   ],
   "fixedExpenses": [],
@@ -10345,14 +10365,14 @@
   },
   "widgetSummary": {
     "v": 1,
-    "generatedAt": "2026-12-29T09:28:16.383Z",
+    "generatedAt": "2026-12-29T09:30:31.146Z",
     "today": "2026-12-29",
     "life": {
       "selected": true,
-      "remain": 13921,
-      "daily": 535,
+      "remain": 13755,
+      "daily": 529,
       "bankTotal": 25950,
-      "ccTotal": 12029,
+      "ccTotal": 12195,
       "daysLeft": 26,
       "pct": 16,
       "from": "2026-12-24",
@@ -10430,9 +10450,9 @@
         "cur": {
           "from": "2026-12-16",
           "to": "2027-01-16",
-          "total": 792,
+          "total": 1652,
           "personal": 792,
-          "biz": 0,
+          "biz": 860,
           "due": "2027-02-04"
         },
         "next": {
@@ -10440,7 +10460,7 @@
           "est": 0
         },
         "points": null,
-        "bizPending": 0
+        "bizPending": 860
       },
       {
         "name": "玉山中友卡",
@@ -10522,7 +10542,7 @@
       }
     ],
     "biz": {
-      "pending": 0,
+      "pending": 860,
       "srcBalance": 0
     }
   }
