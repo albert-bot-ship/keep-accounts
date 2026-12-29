@@ -8081,7 +8081,7 @@
     {
       "id": "mxy3xyslg2iid",
       "date": "2026-12-21",
-      "amount": -792,
+      "amount": -793,
       "desc": "Discord主題",
       "category": "mov4018zi207l",
       "sourceId": "mov4hexngandg",
@@ -8711,6 +8711,54 @@
       "layerId": "my8z32ycvx12y",
       "transferPairId": "my8z4ktlnq2kp",
       "transferPairTxnId": "my8z4ktllnh49"
+    },
+    {
+      "id": "my8zbwm56u8w3",
+      "date": "2026-12-23",
+      "amount": -670,
+      "desc": "",
+      "category": "movlfpyopftjh",
+      "sourceId": "mov4hexngandg",
+      "sourceType": "card",
+      "notes": "",
+      "isRedemption": false,
+      "layerId": "ms99d5blaff8x",
+      "tags": [],
+      "fee": 0,
+      "feeOffset": false,
+      "feeOffsetAmt": 0,
+      "isSavingsAllocation": false,
+      "isTransferOut": false,
+      "isTransferIn": false,
+      "isFixed": false
+    },
+    {
+      "id": "my8zhkvplp15q",
+      "date": "2027-01-04",
+      "amount": -21284,
+      "desc": "信用卡繳款 — 台新Richart",
+      "category": "mxipzm58hqaif",
+      "sourceId": "mov6n7tlob32s",
+      "sourceType": "account",
+      "notes": "",
+      "isPayment": true,
+      "isTransfer": false,
+      "layerId": null,
+      "transferPairTxnId": "my8zhkvp0nnad"
+    },
+    {
+      "id": "my8zhkvp0nnad",
+      "date": "2027-01-04",
+      "amount": 21284,
+      "desc": "繳款入帳 — 台新Richart",
+      "category": "mxipzm58hqaif",
+      "sourceId": "mwd08rcboujeq",
+      "sourceType": "card",
+      "notes": "",
+      "isPayment": true,
+      "isTransfer": false,
+      "transferPairTxnId": "my8zhkvplp15q",
+      "payForPeriodEnd": "2026-12-15"
     }
   ],
   "fixedExpenses": [],
@@ -9328,14 +9376,14 @@
   },
   "widgetSummary": {
     "v": 1,
-    "generatedAt": "2026-12-29T17:25:07.779Z",
+    "generatedAt": "2026-12-29T17:32:27.083Z",
     "today": "2026-12-30",
     "life": {
       "selected": true,
-      "remain": 14755,
+      "remain": 14754,
       "daily": 590,
       "bankTotal": 25969,
-      "ccTotal": 11214,
+      "ccTotal": 11215,
       "daysLeft": 25,
       "pct": 19,
       "from": "2026-12-24",
@@ -9380,8 +9428,8 @@
           "from": "2026-11-15",
           "to": "2026-12-15",
           "total": 21284,
-          "paid": 0,
-          "unpaid": 21284,
+          "paid": 21284,
+          "unpaid": 0,
           "due": "2027-01-02"
         },
         "cur": {
@@ -9413,9 +9461,9 @@
         "cur": {
           "from": "2026-12-16",
           "to": "2027-01-16",
-          "total": 1652,
-          "personal": 792,
-          "biz": 860,
+          "total": 2323,
+          "personal": 793,
+          "biz": 1530,
           "due": "2027-02-04"
         },
         "next": {
@@ -9423,7 +9471,7 @@
           "est": 0
         },
         "points": null,
-        "bizPending": 860
+        "bizPending": 1530
       },
       {
         "name": "玉山中友卡",
@@ -9505,7 +9553,7 @@
       }
     ],
     "biz": {
-      "pending": 860,
+      "pending": 1530,
       "srcBalance": 0
     }
   }
