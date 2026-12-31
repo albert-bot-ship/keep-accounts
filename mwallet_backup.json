@@ -8843,6 +8843,67 @@
       "isTransferIn": false,
       "countInStats": false,
       "isFixed": false
+    },
+    {
+      "id": "mybwjip0a1e8y",
+      "date": "2027-01-01",
+      "amount": -165,
+      "desc": "Apple（訂閱）",
+      "category": "mov4018zsf3sq",
+      "sourceId": "mov4et7fpt7kr",
+      "sourceType": "card",
+      "notes": "",
+      "isFixed": false,
+      "fee": 0,
+      "layerId": "mowvgma9od1k8"
+    },
+    {
+      "id": "myc0g12xqx7vf",
+      "date": "2026-12-31",
+      "amount": -1000,
+      "desc": "轉帳 → 台新銀行",
+      "category": "mxipzm58hqaif",
+      "sourceId": "mov4r1sf9uw5u",
+      "sourceType": "account",
+      "notes": "",
+      "isTransfer": true,
+      "layerId": "mowt3b5ret5t3",
+      "transferPairId": "myc0g12xiwiod",
+      "transferPairTxnId": "myc0g12xhbuqo"
+    },
+    {
+      "id": "myc0g12xhbuqo",
+      "date": "2026-12-31",
+      "amount": 1000,
+      "desc": "轉入 ← 台灣銀行",
+      "category": "mxipzm58hqaif",
+      "sourceId": "mov6n7tlob32s",
+      "sourceType": "account",
+      "notes": "",
+      "isTransfer": true,
+      "layerId": "mwsofwm2alk97",
+      "transferPairId": "myc0g12xiwiod",
+      "transferPairTxnId": "myc0g12xqx7vf"
+    },
+    {
+      "id": "myc0ge1p75atg",
+      "date": "2026-12-31",
+      "amount": -1000,
+      "desc": "",
+      "category": "mowt158jjsaq7",
+      "sourceId": "mov6n7tlob32s",
+      "sourceType": "account",
+      "notes": "",
+      "isRedemption": false,
+      "layerId": "mwsofwm2alk97",
+      "tags": [],
+      "fee": 0,
+      "feeOffset": false,
+      "feeOffsetAmt": 0,
+      "isSavingsAllocation": false,
+      "isTransferOut": false,
+      "isTransferIn": false,
+      "isFixed": false
     }
   ],
   "fixedExpenses": [],
@@ -8905,6 +8966,9 @@
     ],
     "sub_mpnngiv8dmk9t_2026-12-24": [
       "mpnngiv8dmk9t"
+    ],
+    "sub_mpnnfir9wzefb_2027-01-01": [
+      "mpnnfir9wzefb"
     ]
   },
   "categories": [
@@ -9277,7 +9341,7 @@
       "amount": 165,
       "fee": 0,
       "cycle": "month",
-      "nextDate": "2027-01-01",
+      "nextDate": "2027-02-01",
       "color": "#00BCD4",
       "icon": "🎵",
       "srcId": "card_mov4et7fpt7kr",
@@ -9460,22 +9524,22 @@
   },
   "widgetSummary": {
     "v": 1,
-    "generatedAt": "2026-12-31T07:14:33.250Z",
-    "today": "2026-12-31",
+    "generatedAt": "2026-12-31T20:22:49.518Z",
+    "today": "2027-01-01",
     "life": {
       "selected": true,
-      "remain": 14529,
-      "daily": 605,
-      "bankTotal": 26750,
-      "ccTotal": 12221,
-      "daysLeft": 24,
-      "pct": 23,
+      "remain": 14364,
+      "daily": 625,
+      "bankTotal": 25769,
+      "ccTotal": 11405,
+      "daysLeft": 23,
+      "pct": 26,
       "from": "2026-12-24",
       "to": "2027-01-24"
     },
     "period": {
       "from": "2026-12-24",
-      "spend": 24873,
+      "spend": 26038,
       "income": 37876
     },
     "cards": [
